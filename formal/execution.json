@@ -1,0 +1,28 @@
+{
+  "setup_command": ["uv", "sync", "--frozen", "--python", "3.13.3"],
+  "command": [".venv/bin/python", "src/run_experiment.py"],
+  "module_paths": ["src"],
+  "parallelism": {"threadCount": 1, "processCount": 1, "gpuCount": 0},
+  "datasets": [
+    {
+      "name": "mnist",
+      "location": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+      "path": "data/mnist.npz",
+      "sanity": [
+        {"key": "x_test", "shape": [1000, 28, 28]},
+        {"key": "x_train", "shape": [6000, 28, 28]},
+        {"key": "y_train", "shape": [6000]},
+        {"key": "y_test", "shape": [1000]}
+      ]
+    }
+  ],
+  "observed_functions": [
+    "mnist_mlp.load_dataset",
+    "mnist_mlp.preprocess_images",
+    "mnist_mlp.initialize_model",
+    "mnist_mlp.train_model",
+    "mnist_mlp.predict_labels",
+    "mnist_mlp.compute_accuracy"
+  ],
+  "outputs": ["results/metrics.json", "data/mnist.npz"]
+}
