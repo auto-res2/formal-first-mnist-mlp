@@ -29,6 +29,16 @@ C01（メインの claim）: C03〜C12 がすべて成り立ち、検証され�
 - 学習: ミニバッチの確率的勾配降下法（学習率 0.1、バッチ 64、3 エポック、シード 0）
 - 評価指標: テストデータに対する正解率
 
+## 結果
+
+本番は 1 回実行した（[実験の run](https://github.com/auto-res2/formal-first-mnist-mlp/actions/runs/46116681447)、[検証の run](https://github.com/auto-res2/formal-first-mnist-mlp/actions/runs/46116747117)）。
+
+- `main_claim`: C01 は偽。C03〜C12 はすべて真で、検証される正解率が 0.9577 で、0.97 を上回らない
+- 100 claims: 真 56、偽 1、公理 26、検証不能 17
+  - 検証不能の 17 は、仕様 S についての 14 行（判定する検証器が無い）、「実験コードは、記録の処理に干渉していない」、「agent は、テストデータの中身を閲覧していない」、「宣言したデータセットは、LeCun らの MNIST データセットである」
+- 検証される値は [`formal/lean/Values.lean`](formal/lean/Values.lean)、各 claim の判定の定理は [`formal/lean/Theorems.lean`](formal/lean/Theorems.lean)。どちらも検証の run が生成したもの
+- 論文: [`report/report.pdf`](report/report.pdf)（文は、claims の説明の文と、検証の結果から、[`formal/write_report.py`](formal/write_report.py) が機械的に作る）
+
 ## 置いてあるもの
 
 - スキーマ: [`formal/claims.json`](formal/claims.json)（共通の記号、宣言、claims の形式化、値の取り方。検証の結果もここに書く）
