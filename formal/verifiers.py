@@ -167,6 +167,30 @@ def observed_array_key(repository: str, mode: str, variable: str, path: str, fun
     return names[0]
 
 
+def observed_fields(repository: str, mode: str, variable: str, function: str, names: list[str]) -> list[dict]:
+    """1 回だけ呼ばれた関数が返した配列の、型、件数（最初の次元）、1 件の形（残りの次元）。名前は、返した順に names を付ける。"""
+    returned = _call(repository, mode, function)["returned"]
+    if len(returned) != len(names):
+        raise ValueError(f"{function} が返した配列が {len(returned)} 個ある")
+    return [{"name": name, "type": array["dtype"], "count": array["shape"][0], "shape": array["shape"][1:]}
+            for name, array in zip(names, returned)]
+
+
+def observed_names(repository: str, mode: str, variable: str, function: str, keys: list) -> list[str]:
+    """1 回だけ呼ばれた関数の記録の中の、(名前, 回数) の並びの、名前。"""
+    return [name for name, count in _at(_call(repository, mode, function), keys)]
+
+
+def observed_epochs_using_all_rows(repository: str, mode: str, variable: str, function: str, model: str, array: str) -> int:
+    """関数の呼び出しの間に、モデルに渡された行を、渡された順に、データの件数ごとに区切ったとき、データの行と一致した区切りの数。
+
+    行は、値の SHA-256 で比べる。区切りの中の順番は問わない。"""
+    call = _call(repository, mode, function)
+    data = sorted(call["arrays"][array]["rowSha256s"])
+    used = call["forward"][model]["inputRowSha256s"]
+    return sum(sorted(used[start:start + len(data)]) == data for start in range(0, len(used), len(data)))
+
+
 def observed_common_row_count(repository: str, mode: str, variable: str, first: dict, second: dict) -> int:
     """2 つの配列に共通する行の数。行は、値の SHA-256 で比べる。first と second は、関数（function）、呼び出しの順番（call）、行ごとの SHA-256 の場所（keys）。"""
     rows = [set(_at(_call(repository, mode, source["function"], source.get("call")), source["keys"])) for source in (first, second)]
@@ -175,4 +199,5 @@ def observed_common_row_count(repository: str, mode: str, variable: str, first: 
 
 QUERIES = {"GitHub": {f.__name__: f for f in (
     artifact_digest, declaration_checksum, experiment_output, artifact_json, prepared_dataset, file_array_checksums, observed_call, observed_model,
-    observed_value, observed_values, observed_array_key, observed_common_row_count)}}
+    observed_value, observed_values, observed_array_key, observed_fields, observed_names, observed_epochs_using_all_rows,
+    observed_common_row_count)}}

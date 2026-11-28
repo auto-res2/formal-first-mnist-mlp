@@ -6,32 +6,32 @@
     {
       "id": "L01",
       "group": "共通の補題",
-      "explanation": "対象の commit は 7b007db1654ffdf3631f3a1108d48e45511efe27。",
-      "lean": "/-- 対象の commit。実験は、この commit の中身で実行する。 -/\ndef L01.value : String := \"7b007db1654ffdf3631f3a1108d48e45511efe27\""
+      "explanation": "対象の commit は 04a7b55d5dff2402cfbe0881b3e19faf3f3b7d3c。",
+      "lean": "/-- 対象の commit。実験は、この commit の中身で実行する。 -/\ndef L01.value : String := \"04a7b55d5dff2402cfbe0881b3e19faf3f3b7d3c\""
     },
     {
       "id": "C03",
       "group": "データセットのダウンロード",
-      "explanation": "データセットの名前は mnist。\n- URL は https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz\n- チェックサム（SHA-256）は 731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1\n- ファイルに入っている配列は x_test（形は 10000 × 28 × 28）、x_train（形は 60000 × 28 × 28）、y_test（形は 10000）、y_train（形は 60000）",
-      "lean": "/-- データセットのファイルに入っている配列の、名前と形。 -/\nstructure ArrayShape where\n  key : String\n  shape : List ℕ\n  deriving DecidableEq\n/-- データセットの、名前、URL またはパス（location）、チェックサム、ファイルに入っている配列。 -/\nstructure Dataset where\n  name : String\n  location : String\n  checksum : String\n  arrays : List ArrayShape\n  deriving DecidableEq\ndef C03.value : Dataset :=\n  { name := \"mnist\", location := \"https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz\",\n    checksum := \"731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1\",\n    arrays := [{ key := \"x_test\", shape := [10000, 28, 28] },\n               { key := \"x_train\", shape := [60000, 28, 28] },\n               { key := \"y_test\", shape := [10000] },\n               { key := \"y_train\", shape := [60000] }] }"
+      "explanation": "データセットの名前は mnist。\n- URL は https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz\n- チェックサム（SHA-256）は 731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1\n- 項目は x_test（型は uint8、件数は 10000、1 件の形は 28 × 28）、x_train（型は uint8、件数は 60000、1 件の形は 28 × 28）、y_test（型は uint8、件数は 10000、1 件の形は 値 1 つ）、y_train（型は uint8、件数は 60000、1 件の形は 値 1 つ）",
+      "lean": "/-- データの項目の、名前、型、件数、1 件の形。表のデータでは列、画像のデータでは画像やラベルが、項目に当たる。 -/\nstructure Field where\n  name : String\n  type : String\n  count : ℕ\n  shape : List ℕ\n  deriving DecidableEq\n/-- データセットの、名前、URL またはパス（location）、チェックサム、項目。 -/\nstructure Dataset where\n  name : String\n  location : String\n  checksum : String\n  fields : List Field\n  deriving DecidableEq\ndef C03.value : Dataset :=\n  { name := \"mnist\", location := \"https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz\",\n    checksum := \"731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1\",\n    fields := [{ name := \"x_test\", type := \"uint8\", count := 10000, shape := [28, 28] },\n               { name := \"x_train\", type := \"uint8\", count := 60000, shape := [28, 28] },\n               { name := \"y_test\", type := \"uint8\", count := 10000, shape := [] },\n               { name := \"y_train\", type := \"uint8\", count := 60000, shape := [] }] }"
     },
     {
       "id": "C04",
       "group": "データセットの読み込み",
-      "explanation": "読み込みの関数は mnist_mlp.load_dataset。引数は無い。\n- 訓練の画像は x_train、訓練のラベルは y_train\n- テストの画像は x_test、テストのラベルは y_test\n- 仕様 S: 返した 4 つの配列は、順に、ファイルの x_train、y_train、x_test、y_test の配列と同じ",
-      "lean": "/-- 読み込みの方法の仕様。archive は、ファイルの中の、名前ごとの配列。returned は、返した配列の並び。 -/\ndef C04.specification (archive : String → List (List ℕ)) (returned : List (List (List ℕ))) : Prop :=\n  returned = [archive \"x_train\", archive \"y_train\", archive \"x_test\", archive \"y_test\"]\n/-- 読み込みについて宣言する値。trainImages などは、ファイルの中の配列の名前。specification は、仕様 S。 -/\nstructure Load where\n  functionName : String\n  arguments : List (String × String)\n  trainImages : String\n  trainLabels : String\n  testImages : String\n  testLabels : String\n  specification : (String → List (List ℕ)) → List (List (List ℕ)) → Prop\ndef C04.value : Load :=\n  { functionName := \"mnist_mlp.load_dataset\", arguments := [],\n    trainImages := \"x_train\", trainLabels := \"y_train\", testImages := \"x_test\", testLabels := \"y_test\",\n    specification := C04.specification }"
+      "explanation": "読み込みの関数は mnist_mlp.load_dataset。引数は無い。\n- 訓練の説明変数の項目は x_train、訓練の目的変数の項目は y_train\n- テストの説明変数の項目は x_test、テストの目的変数の項目は y_test\n- 仕様 S: 返した 4 つの配列は、順に、ファイルの x_train、y_train、x_test、y_test の配列と同じ",
+      "lean": "/-- 読み込みの方法の仕様。archive は、ファイルの中の、名前ごとの配列。returned は、返した配列の並び。 -/\ndef C04.specification (archive : String → List (List ℕ)) (returned : List (List (List ℕ))) : Prop :=\n  returned = [archive \"x_train\", archive \"y_train\", archive \"x_test\", archive \"y_test\"]\n/-- 読み込みについて宣言する値。trainImages などは、説明変数と目的変数に使う項目の名前。specification は、仕様 S。 -/\nstructure Load where\n  functionName : String\n  arguments : List (String × String)\n  trainImages : String\n  trainLabels : String\n  testImages : String\n  testLabels : String\n  specification : (String → List (List ℕ)) → List (List (List ℕ)) → Prop\ndef C04.value : Load :=\n  { functionName := \"mnist_mlp.load_dataset\", arguments := [],\n    trainImages := \"x_train\", trainLabels := \"y_train\", testImages := \"x_test\", testLabels := \"y_test\",\n    specification := C04.specification }"
     },
     {
       "id": "C05",
       "group": "データセットの前処理",
-      "explanation": "前処理の関数は mnist_mlp.preprocess_images。引数は無い。\n- 仕様 S: 返した表の行は、画像の画素の値を、255 で割ったもの",
+      "explanation": "訓練データの前処理の関数は mnist_mlp.preprocess_images。引数は無い。\n- 仕様 S: 返した表の行は、画像の画素の値を、255 で割ったもの",
       "lean": "/-- 前処理の方法の仕様。images は、渡された画像ごとの画素の値。returned は、返した表。 -/\ndef C05.specification (images : List (List ℕ)) (returned : List (List ℚ)) : Prop :=\n  returned = images.map fun pixels => pixels.map fun pixel => (pixel : ℚ) / 255\n/-- 前処理について宣言する値。specification は、仕様 S。 -/\nstructure Preprocess where\n  functionName : String\n  arguments : List (String × String)\n  specification : List (List ℕ) → List (List ℚ) → Prop\ndef C05.value : Preprocess :=\n  { functionName := \"mnist_mlp.preprocess_images\", arguments := [], specification := C05.specification }"
     },
     {
       "id": "C06",
       "group": "データセットの前処理",
-      "explanation": "テストの画像の前処理は、訓練の画像の前処理（C05 の宣言の値）と同じ。",
-      "lean": "/-- テストの画像の前処理について宣言する値。訓練の画像の前処理と同じ。 -/\ndef C06.value : Preprocess := C05.value"
+      "explanation": "テストデータの前処理の関数は mnist_mlp.preprocess_images。引数は無い。\n- 仕様 S: 返した表の行は、画像の画素の値を、255 で割ったもの",
+      "lean": "/-- テストデータの前処理について宣言する値。 -/\ndef C06.value : Preprocess :=\n  { functionName := \"mnist_mlp.preprocess_images\", arguments := [], specification := C05.specification }"
     },
     {
       "id": "C07",
@@ -42,14 +42,14 @@
     {
       "id": "C08",
       "group": "学習・フィッティング",
-      "explanation": "学習の関数は mnist_mlp.train_model。引数は epochs=3、batch_size=64、learning_rate=0.1、seed=0。\n- エポック数は 3\n- 乱数生成器は torch.default_generator。シードは 0（torch.manual_seed で設定する）\n- 仕様 S: エポックごとに、訓練データの全件を並べ替えて、ミニバッチに分ける。ミニバッチごとに、交差エントロピーの平均の勾配に学習率を掛けて、パラメータから引く",
-      "lean": "/-- 学習の方法の仕様（ミニバッチの確率的勾配降下法）。rows は、渡された訓練データの行（説明変数とラベル）。batches は、学習で順に使ったミニバッチ。\ngradient は、ミニバッチの交差エントロピーの平均の、パラメータについての勾配。initial と trained は、学習の前と後のパラメータ。 -/\ndef C08.specification (rows : List (List ℝ × ℕ)) (epochCount batchSize : ℕ) (learningRate : ℝ)\n    (gradient : List ℝ → List (List ℝ × ℕ) → List ℝ) (batches : List (List (List ℝ × ℕ))) (initial trained : List ℝ) : Prop :=\n  (∃ epochs : List (List (List (List ℝ × ℕ))), epochs.length = epochCount ∧ epochs.flatten = batches ∧\n    ∀ epoch ∈ epochs, epoch.flatten.Perm rows ∧ ∀ batch ∈ epoch.dropLast, batch.length = batchSize) ∧\n  trained = batches.foldl\n    (fun parameters batch => List.zipWith (fun parameter slope => parameter - learningRate * slope) parameters (gradient parameters batch))\n    initial\n/-- 学習について宣言する値。arguments は、学習の関数に渡す引数（設定値）。seedCalls は、シードを設定する関数の名前と、シード。specification は、仕様 S。 -/\nstructure Fit where\n  functionName : String\n  arguments : List (String × String)\n  epochCount : ℕ\n  randomGenerator : String\n  seedCalls : List (String × String)\n  specification : List (List ℝ × ℕ) → ℕ → ℕ → ℝ → (List ℝ → List (List ℝ × ℕ) → List ℝ) → List (List (List ℝ × ℕ)) → List ℝ → List ℝ → Prop\ndef C08.value : Fit :=\n  { functionName := \"mnist_mlp.train_model\",\n    arguments := [(\"epochs\", \"3\"), (\"batch_size\", \"64\"), (\"learning_rate\", \"0.1\"), (\"seed\", \"0\")],\n    epochCount := 3, randomGenerator := \"torch.default_generator\", seedCalls := [(\"torch.manual_seed\", \"0\")],\n    specification := C08.specification }"
+      "explanation": "学習の関数は mnist_mlp.train_model。引数は epochs=3、batch_size=64、learning_rate=0.1、seed=0。\n- エポック数は 3\n- 最適化手法は torch.optim.sgd.SGD（設定値は dampening=0、differentiable=False、foreach=None、fused=None、lr=0.1、maximize=False、momentum=0、nesterov=False、weight_decay=0）\n- 損失関数は torch.nn.modules.loss.CrossEntropyLoss\n- 乱数生成器は torch.default_generator。シードは 0（torch.manual_seed で設定する）\n- 仕様 S: エポックごとに、訓練データの全件を並べ替えて、ミニバッチに分ける。ミニバッチごとに、交差エントロピーの平均の勾配に学習率を掛けて、パラメータから引く",
+      "lean": "/-- 学習の方法の仕様（ミニバッチの確率的勾配降下法）。rows は、渡された訓練データの行（説明変数とラベル）。batches は、学習で順に使ったミニバッチ。\ngradient は、ミニバッチの交差エントロピーの平均の、パラメータについての勾配。initial と trained は、学習の前と後のパラメータ。 -/\ndef C08.specification (rows : List (List ℝ × ℕ)) (epochCount batchSize : ℕ) (learningRate : ℝ)\n    (gradient : List ℝ → List (List ℝ × ℕ) → List ℝ) (batches : List (List (List ℝ × ℕ))) (initial trained : List ℝ) : Prop :=\n  (∃ epochs : List (List (List (List ℝ × ℕ))), epochs.length = epochCount ∧ epochs.flatten = batches ∧\n    ∀ epoch ∈ epochs, epoch.flatten.Perm rows ∧ ∀ batch ∈ epoch.dropLast, batch.length = batchSize) ∧\n  trained = batches.foldl\n    (fun parameters batch => List.zipWith (fun parameter slope => parameter - learningRate * slope) parameters (gradient parameters batch))\n    initial\n/-- 最適化手法の、名前と設定値。 -/\nstructure Optimizer where\n  name : String\n  settings : List (String × String)\n  deriving DecidableEq\n/-- 学習について宣言する値。arguments は、学習の関数に渡す引数（設定値）。seedCalls は、シードを設定する関数の名前と、シード。specification は、仕様 S。 -/\nstructure Fit where\n  functionName : String\n  arguments : List (String × String)\n  epochCount : ℕ\n  optimizer : Optimizer\n  lossFunction : String\n  randomGenerator : String\n  seedCalls : List (String × String)\n  specification : List (List ℝ × ℕ) → ℕ → ℕ → ℝ → (List ℝ → List (List ℝ × ℕ) → List ℝ) → List (List (List ℝ × ℕ)) → List ℝ → List ℝ → Prop\ndef C08.value : Fit :=\n  { functionName := \"mnist_mlp.train_model\",\n    arguments := [(\"epochs\", \"3\"), (\"batch_size\", \"64\"), (\"learning_rate\", \"0.1\"), (\"seed\", \"0\")],\n    epochCount := 3,\n    optimizer := { name := \"torch.optim.sgd.SGD\",\n                   settings := [(\"dampening\", \"0\"), (\"differentiable\", \"False\"), (\"foreach\", \"None\"), (\"fused\", \"None\"), (\"lr\", \"0.1\"), (\"maximize\", \"False\"), (\"momentum\", \"0\"), (\"nesterov\", \"False\"), (\"weight_decay\", \"0\")] },\n    lossFunction := \"torch.nn.modules.loss.CrossEntropyLoss\",\n    randomGenerator := \"torch.default_generator\", seedCalls := [(\"torch.manual_seed\", \"0\")],\n    specification := C08.specification }"
     },
     {
       "id": "C09",
       "group": "推論・予測",
-      "explanation": "推論の関数は mnist_mlp.predict_labels。引数は無い。\n- 仕様 S: 予測は、モデルの出力が最も大きいクラス",
-      "lean": "/-- 推論の方法の仕様。output は、渡されたモデルの、説明変数の 1 行に対する出力（クラスごとの値）。predicted は、返した予測。 -/\ndef C09.specification (output : List ℝ → List ℝ) (features : List (List ℝ)) (predicted : List ℕ) : Prop :=\n  List.Forall₂ (fun (row : List ℝ) (label : ℕ) => label < (output row).length ∧\n      ∀ other < (output row).length, (output row).getD other 0 ≤ (output row).getD label 0)\n    features predicted\n/-- 推論について宣言する値。specification は、仕様 S。 -/\nstructure Predict where\n  functionName : String\n  arguments : List (String × String)\n  specification : (List ℝ → List ℝ) → List (List ℝ) → List ℕ → Prop\ndef C09.value : Predict :=\n  { functionName := \"mnist_mlp.predict_labels\", arguments := [], specification := C09.specification }"
+      "explanation": "推論の関数は mnist_mlp.predict_labels。引数は無い。\n- 推論のモードは、評価モード\n- 仕様 S: 予測は、モデルの出力が最も大きいクラス",
+      "lean": "/-- 推論の方法の仕様。output は、渡されたモデルの、説明変数の 1 行に対する出力（クラスごとの値）。predicted は、返した予測。 -/\ndef C09.specification (output : List ℝ → List ℝ) (features : List (List ℝ)) (predicted : List ℕ) : Prop :=\n  List.Forall₂ (fun (row : List ℝ) (label : ℕ) => label < (output row).length ∧\n      ∀ other < (output row).length, (output row).getD other 0 ≤ (output row).getD label 0)\n    features predicted\n/-- 推論について宣言する値。trainingMode は、推論のモード（true は学習モード、false は評価モード）。specification は、仕様 S。 -/\nstructure Predict where\n  functionName : String\n  arguments : List (String × String)\n  trainingMode : Bool\n  specification : (List ℝ → List ℝ) → List (List ℝ) → List ℕ → Prop\ndef C09.value : Predict :=\n  { functionName := \"mnist_mlp.predict_labels\", arguments := [], trainingMode := false, specification := C09.specification }"
     },
     {
       "id": "C10",
@@ -93,22 +93,22 @@
     "R18",
     "R19",
     "R20",
-    "C04",
     "R21",
+    "C04",
     "R22",
     "R23",
     "R24",
     "R25",
     "R26",
-    "C05",
     "R27",
+    "C05",
     "R28",
     "R29",
     "R30",
     "R31",
     "R32",
-    "C06",
     "R33",
+    "C06",
     "R34",
     "R35",
     "R36",
@@ -116,8 +116,8 @@
     "R38",
     "R39",
     "R40",
-    "C07",
     "R41",
+    "C07",
     "R42",
     "R43",
     "R44",
@@ -129,42 +129,46 @@
     "R50",
     "R51",
     "R52",
-    "C08",
     "R53",
     "R54",
+    "C08",
     "R55",
     "R56",
     "R57",
     "R58",
     "R59",
     "R60",
-    "C09",
     "R61",
     "R62",
     "R63",
     "R64",
+    "C09",
     "R65",
     "R66",
     "R67",
     "R68",
     "R69",
-    "C10",
     "R70",
     "R71",
     "R72",
     "R73",
+    "C10",
     "R74",
     "R75",
     "R76",
     "R77",
     "R78",
     "R79",
-    "C11",
     "R80",
     "R81",
     "R82",
     "R83",
+    "C11",
     "R84",
+    "R85",
+    "R86",
+    "R87",
+    "R88",
     "C12",
     "C01"
   ],
@@ -269,8 +273,8 @@
       "id": "R07",
       "parent": "C03",
       "group": "データセットのダウンロード",
-      "explanation": "artifact に記録されたダウンロードの値（URL またはパス、ファイルのチェックサム、配列の名前と形）は、実験の前に実際にダウンロードしたファイルのものである（プロセスの外で測る）。",
-      "definitions": "/-- artifact に記録されたダウンロードの値（URL またはパス、ファイルのチェックサム、配列の名前と形）は、実験の前に実際にダウンロードしたファイルのものである（プロセスの外で測る）。（中身の無い記号） -/\nopaque DownloadRecordIsActual (artifact : Artifact) : Prop",
+      "explanation": "artifact に記録されたダウンロードの値（URL またはパス、ファイルのチェックサム、件数、項目）は、実験の前に実際にダウンロードしたファイルのものである（プロセスの外で測る）。",
+      "definitions": "/-- artifact に記録されたダウンロードの値（URL またはパス、ファイルのチェックサム、件数、項目）は、実験の前に実際にダウンロードしたファイルのものである（プロセスの外で測る）。（中身の無い記号） -/\nopaque DownloadRecordIsActual (artifact : Artifact) : Prop",
       "proposition": "abbrev R07 (artifact : Artifact) : Prop := DownloadRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
@@ -321,9 +325,9 @@
       "id": "R11",
       "parent": "C03",
       "group": "データセットのダウンロード",
-      "explanation": "検証される配列の名前と形は、宣言と一致する。",
+      "explanation": "検証されるデータの件数と項目（名前、型、形）は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R11 (declaredDataset : Dataset) (downloaded : Dataset) : Prop :=\n  downloaded.arrays = declaredDataset.arrays",
+      "proposition": "abbrev R11 (declaredDataset : Dataset) (downloaded : Dataset) : Prop :=\n  downloaded.fields = declaredDataset.fields",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -362,8 +366,8 @@
       "id": "R12",
       "parent": "C04",
       "group": "データセットの読み込み",
-      "explanation": "artifact に記録された読み込みの値（関数の名前、引数、読み込んだファイルのチェックサム、読み込んだ配列の形、値）は、実際の実験で使われたものである（プロセスの中で記録する）。",
-      "definitions": "/-- artifact に記録された読み込みの値（関数の名前、引数、読み込んだファイルのチェックサム、読み込んだ配列の形、値）は、実際の実験で使われたものである（プロセスの中で記録する）。（中身の無い記号） -/\nopaque LoadRecordIsActual (artifact : Artifact) : Prop",
+      "explanation": "artifact に記録された読み込みの値（関数の名前、引数、読み込んだファイルのチェックサム、読み込んだデータの件数、項目、値）は、実際の実験で使われたものである（プロセスの中で記録する）。",
+      "definitions": "/-- artifact に記録された読み込みの値（関数の名前、引数、読み込んだファイルのチェックサム、読み込んだデータの件数、項目、値）は、実際の実験で使われたものである（プロセスの中で記録する）。（中身の無い記号） -/\nopaque LoadRecordIsActual (artifact : Artifact) : Prop",
       "proposition": "abbrev R12 (artifact : Artifact) : Prop := LoadRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
@@ -376,7 +380,7 @@
       "group": "データセットの読み込み",
       "explanation": "検証される値は、artifact から読み取った値である。",
       "definitions": "",
-      "proposition": "abbrev R13 (artifact : Artifact) (loadCall : Call) (loadedFileChecksum : String)\n    (loadedShapes : List (List ℕ)) (loadedTrainImagesChecksum : String)\n    (loadedTrainLabelsChecksum : String) (loadedTestImagesChecksum : String)\n    (loadedTestLabelsChecksum : String) (observedTrainImagesKey : String)\n    (observedTrainLabelsKey : String) (observedTestImagesKey : String)\n    (observedTestLabelsKey : String) : Prop :=\n  ReadFrom artifact loadCall ∧ ReadFrom artifact loadedFileChecksum ∧ ReadFrom artifact loadedShapes\n  ∧ ReadFrom artifact loadedTrainImagesChecksum ∧ ReadFrom artifact loadedTrainLabelsChecksum ∧\n  ReadFrom artifact loadedTestImagesChecksum ∧ ReadFrom artifact loadedTestLabelsChecksum ∧\n  ReadFrom artifact observedTrainImagesKey ∧ ReadFrom artifact observedTrainLabelsKey ∧ ReadFrom\n  artifact observedTestImagesKey ∧ ReadFrom artifact observedTestLabelsKey",
+      "proposition": "abbrev R13 (artifact : Artifact) (loadCall : Call) (loadedFileChecksum : String)\n    (loadedFields : List Field) (loadedTrainImagesChecksum : String)\n    (loadedTrainLabelsChecksum : String) (loadedTestImagesChecksum : String)\n    (loadedTestLabelsChecksum : String) (observedTrainImagesKey : String)\n    (observedTrainLabelsKey : String) (observedTestImagesKey : String)\n    (observedTestLabelsKey : String) : Prop :=\n  ReadFrom artifact loadCall ∧ ReadFrom artifact loadedFileChecksum ∧ ReadFrom artifact loadedFields\n  ∧ ReadFrom artifact loadedTrainImagesChecksum ∧ ReadFrom artifact loadedTrainLabelsChecksum ∧\n  ReadFrom artifact loadedTestImagesChecksum ∧ ReadFrom artifact loadedTestLabelsChecksum ∧\n  ReadFrom artifact observedTrainImagesKey ∧ ReadFrom artifact observedTrainLabelsKey ∧ ReadFrom\n  artifact observedTestImagesKey ∧ ReadFrom artifact observedTestLabelsKey",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
@@ -446,15 +450,12 @@
       "id": "R18",
       "parent": "C04",
       "group": "データセットの読み込み",
-      "explanation": "検証される、読み込んだ配列の形は、受け取るデータセットの、宣言した名前の配列の形と一致する。",
+      "explanation": "検証される読み込みのデータの件数と項目は、受け取るデータセットの件数と項目と一致する。",
       "definitions": "",
-      "proposition": "abbrev R18 (declaredLoad : Load) (receivedDataset : Dataset) (loadedShapes : List (List ℕ)) : Prop :=\n  loadedShapes.length = 4 ∧\n  ∀ entry ∈ List.zipWith (fun key shape => ({ key := key, shape := shape } : ArrayShape))\n      [declaredLoad.trainImages, declaredLoad.trainLabels, declaredLoad.testImages, declaredLoad.testLabels] loadedShapes,\n    entry ∈ receivedDataset.arrays",
+      "proposition": "abbrev R18 (receivedDataset : Dataset) (loadedFields : List Field) : Prop :=\n  loadedFields.length = receivedDataset.fields.length ∧ ∀ field ∈ loadedFields, field ∈ receivedDataset.fields",
       "main": false,
       "kind": "",
       "verifier": "Lean",
-      "declared": {
-        "declaredLoad": "C04.value"
-      },
       "received": {
         "receivedDataset": "downloaded"
       }
@@ -474,7 +475,7 @@
       "id": "R20",
       "parent": "C04",
       "group": "データセットの読み込み",
-      "explanation": "検証される、次の工程に渡された配列は、宣言した配列（訓練の画像、訓練のラベル、テストの画像、テストのラベル）と一致する。",
+      "explanation": "宣言した説明変数と目的変数の項目は、検証される次の工程の入力と一致する。",
       "definitions": "",
       "proposition": "abbrev R20 (declaredLoad : Load) (observedTrainImagesKey observedTrainLabelsKey observedTestImagesKey observedTestLabelsKey : String) : Prop :=\n  observedTrainImagesKey = declaredLoad.trainImages ∧ observedTrainLabelsKey = declaredLoad.trainLabels ∧\n  observedTestImagesKey = declaredLoad.testImages ∧ observedTestLabelsKey = declaredLoad.testLabels",
       "main": false,
@@ -485,12 +486,25 @@
       }
     },
     {
+      "id": "R21",
+      "parent": "C04",
+      "group": "データセットの読み込み",
+      "explanation": "agent は、テストデータの中身を閲覧していない。",
+      "definitions": "",
+      "proposition": "abbrev R21 : Prop := AgentDidNotViewTestData",
+      "main": false,
+      "kind": "axiom",
+      "verifier": "Agentのログを検証する（検証器が無い）",
+      "axiom_kind": "unverifiable",
+      "unverifiable": "Agent のログを検証する検証器が無い"
+    },
+    {
       "id": "C04",
       "parent": "C01",
       "group": "データセットの読み込み",
-      "explanation": "データセット X を、関数 F で読み込む（X = 検証される、ダウンロードしたデータセット。F = mnist_mlp.load_dataset（引数は無い。仕様 S は「返した 4 つの配列は、順に、ファイルの x_train、y_train、x_test、y_test の配列と同じ」））。\n- 共通の補題（L01）と、R12〜R20 が、すべて成り立つ",
-      "definitions": "/-- データセット X を、関数 F で読み込む。 -/\nabbrev LoadsDataset (X : Dataset) (F : Load) (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (loadCall : Call) (loadedFileChecksum : String)\n    (loadedShapes : List (List ℕ)) (loadedTrainImagesChecksum : String)\n    (loadedTrainLabelsChecksum : String) (loadedTestImagesChecksum : String)\n    (loadedTestLabelsChecksum : String) (observedTrainImagesKey : String)\n    (observedTrainLabelsKey : String) (observedTestImagesKey : String)\n    (observedTestLabelsKey : String) (downloadedFileArrayChecksums : List String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R12 artifact ∧\n  R13 artifact loadCall loadedFileChecksum loadedShapes loadedTrainImagesChecksum\n    loadedTrainLabelsChecksum loadedTestImagesChecksum loadedTestLabelsChecksum\n    observedTrainImagesKey observedTrainLabelsKey observedTestImagesKey observedTestLabelsKey ∧\n  R14 F ∧\n  R15 F ∧\n  R16 F loadCall ∧\n  R17 X loadedFileChecksum ∧\n  R18 F X loadedShapes ∧\n  R19 downloadedFileArrayChecksums loadedTrainImagesChecksum loadedTrainLabelsChecksum\n    loadedTestImagesChecksum loadedTestLabelsChecksum ∧\n  R20 F observedTrainImagesKey observedTrainLabelsKey observedTestImagesKey observedTestLabelsKey",
-      "proposition": "abbrev C04 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (loadCall : Call) (loadedFileChecksum : String)\n    (loadedShapes : List (List ℕ)) (loadedTrainImagesChecksum : String)\n    (loadedTrainLabelsChecksum : String) (loadedTestImagesChecksum : String)\n    (loadedTestLabelsChecksum : String) (observedTrainImagesKey : String)\n    (observedTrainLabelsKey : String) (observedTestImagesKey : String)\n    (observedTestLabelsKey : String) (downloadedFileArrayChecksums : List String)\n    (downloaded : Dataset) : Prop :=\n  LoadsDataset downloaded C04.value artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification loadCall loadedFileChecksum loadedShapes\n    loadedTrainImagesChecksum loadedTrainLabelsChecksum loadedTestImagesChecksum\n    loadedTestLabelsChecksum observedTrainImagesKey observedTrainLabelsKey observedTestImagesKey\n    observedTestLabelsKey downloadedFileArrayChecksums",
+      "explanation": "データセット X を、関数 F で読み込む（X = 検証される、ダウンロードしたデータセット。F = mnist_mlp.load_dataset（引数は無い。仕様 S は「返した 4 つの配列は、順に、ファイルの x_train、y_train、x_test、y_test の配列と同じ」））。\n- 共通の補題（L01）と、R12〜R21 が、すべて成り立つ",
+      "definitions": "/-- データセット X を、関数 F で読み込む。 -/\nabbrev LoadsDataset (X : Dataset) (F : Load) (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (loadCall : Call) (loadedFileChecksum : String)\n    (loadedFields : List Field) (loadedTrainImagesChecksum : String)\n    (loadedTrainLabelsChecksum : String) (loadedTestImagesChecksum : String)\n    (loadedTestLabelsChecksum : String) (observedTrainImagesKey : String)\n    (observedTrainLabelsKey : String) (observedTestImagesKey : String)\n    (observedTestLabelsKey : String) (downloadedFileArrayChecksums : List String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R12 artifact ∧\n  R13 artifact loadCall loadedFileChecksum loadedFields loadedTrainImagesChecksum\n    loadedTrainLabelsChecksum loadedTestImagesChecksum loadedTestLabelsChecksum\n    observedTrainImagesKey observedTrainLabelsKey observedTestImagesKey observedTestLabelsKey ∧\n  R14 F ∧\n  R15 F ∧\n  R16 F loadCall ∧\n  R17 X loadedFileChecksum ∧\n  R18 X loadedFields ∧\n  R19 downloadedFileArrayChecksums loadedTrainImagesChecksum loadedTrainLabelsChecksum\n    loadedTestImagesChecksum loadedTestLabelsChecksum ∧\n  R20 F observedTrainImagesKey observedTrainLabelsKey observedTestImagesKey observedTestLabelsKey ∧\n  R21",
+      "proposition": "abbrev C04 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (loadCall : Call) (loadedFileChecksum : String)\n    (loadedFields : List Field) (loadedTrainImagesChecksum : String)\n    (loadedTrainLabelsChecksum : String) (loadedTestImagesChecksum : String)\n    (loadedTestLabelsChecksum : String) (observedTrainImagesKey : String)\n    (observedTrainLabelsKey : String) (observedTestImagesKey : String)\n    (observedTestLabelsKey : String) (downloadedFileArrayChecksums : List String)\n    (downloaded : Dataset) : Prop :=\n  LoadsDataset downloaded C04.value artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification loadCall loadedFileChecksum loadedFields\n    loadedTrainImagesChecksum loadedTrainLabelsChecksum loadedTestImagesChecksum\n    loadedTestLabelsChecksum observedTrainImagesKey observedTrainLabelsKey observedTestImagesKey\n    observedTestLabelsKey downloadedFileArrayChecksums",
       "main": false,
       "kind": "derived",
       "verifier": "Lean",
@@ -504,7 +518,8 @@
         "R17",
         "R18",
         "R19",
-        "R20"
+        "R20",
+        "R21"
       ],
       "word": {
         "name": "LoadsDataset",
@@ -516,52 +531,36 @@
       }
     },
     {
-      "id": "R21",
+      "id": "R22",
       "parent": "C05",
       "group": "データセットの前処理",
       "explanation": "artifact に記録された前処理の値（関数の名前、引数、渡されたデータ、返したデータ、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。",
       "definitions": "/-- artifact に記録された前処理の値（関数の名前、引数、渡されたデータ、返したデータ、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。（中身の無い記号） -/\nopaque PreprocessTrainRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R21 (artifact : Artifact) : Prop := PreprocessTrainRecordIsActual artifact",
+      "proposition": "abbrev R22 (artifact : Artifact) : Prop := PreprocessTrainRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R22",
+      "id": "R23",
       "parent": "C05",
       "group": "データセットの前処理",
       "explanation": "検証される値は、artifact から読み取った値である。",
       "definitions": "",
-      "proposition": "abbrev R22 (artifact : Artifact) (preprocessTrainCall : Call)\n    (preprocessTrainInputChecksum : String) (preprocessedTrainChecksum : String)\n    (trainDataChecksums : List String) : Prop :=\n  ReadFrom artifact preprocessTrainCall ∧ ReadFrom artifact preprocessTrainInputChecksum ∧ ReadFrom\n  artifact preprocessedTrainChecksum ∧ ReadFrom artifact trainDataChecksums",
+      "proposition": "abbrev R23 (artifact : Artifact) (preprocessTrainCall : Call)\n    (preprocessTrainInputChecksum : String) (preprocessedTrainChecksum : String)\n    (trainDataChecksums : List String) : Prop :=\n  ReadFrom artifact preprocessTrainCall ∧ ReadFrom artifact preprocessTrainInputChecksum ∧ ReadFrom\n  artifact preprocessedTrainChecksum ∧ ReadFrom artifact trainDataChecksums",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
       "axiom_kind": "read"
     },
     {
-      "id": "R23",
+      "id": "R24",
       "parent": "C05",
       "group": "データセットの前処理",
       "explanation": "仕様 S は、研究の指示（前処理の方法）を表す。",
       "definitions": "",
-      "proposition": "abbrev R23 (declaredPreprocess : Preprocess) : Prop := SpecificationRepresentsInstruction declaredPreprocess.specification",
-      "main": false,
-      "kind": "axiom",
-      "verifier": "形式化の忠実性検証（検証器が無い）",
-      "axiom_kind": "unverifiable",
-      "declared": {
-        "declaredPreprocess": "C05.value"
-      },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
-    },
-    {
-      "id": "R24",
-      "parent": "C05",
-      "group": "データセットの前処理",
-      "explanation": "宣言した前処理の関数のコードは、仕様 S のとおりに書かれている。",
-      "definitions": "",
-      "proposition": "abbrev R24 (declaredPreprocess : Preprocess) : Prop :=\n  FunctionCodeFollowsSpecification declaredPreprocess.functionName declaredPreprocess.specification",
+      "proposition": "abbrev R24 (declaredPreprocess : Preprocess) : Prop := SpecificationRepresentsInstruction declaredPreprocess.specification",
       "main": false,
       "kind": "axiom",
       "verifier": "形式化の忠実性検証（検証器が無い）",
@@ -575,9 +574,25 @@
       "id": "R25",
       "parent": "C05",
       "group": "データセットの前処理",
-      "explanation": "検証される関数の名前と引数は、宣言と一致する。",
+      "explanation": "宣言した前処理の関数のコードは、仕様 S のとおりに書かれている。",
       "definitions": "",
-      "proposition": "abbrev R25 (declaredPreprocess : Preprocess) (preprocessTrainCall : Call) : Prop :=\n  preprocessTrainCall = { functionName := declaredPreprocess.functionName, arguments := declaredPreprocess.arguments }",
+      "proposition": "abbrev R25 (declaredPreprocess : Preprocess) : Prop :=\n  FunctionCodeFollowsSpecification declaredPreprocess.functionName declaredPreprocess.specification",
+      "main": false,
+      "kind": "axiom",
+      "verifier": "形式化の忠実性検証（検証器が無い）",
+      "axiom_kind": "unverifiable",
+      "declared": {
+        "declaredPreprocess": "C05.value"
+      },
+      "unverifiable": "形式化の忠実性検証の検証器が無い"
+    },
+    {
+      "id": "R26",
+      "parent": "C05",
+      "group": "データセットの前処理",
+      "explanation": "検証される訓練データの前処理の関数と引数は、その宣言と一致する。",
+      "definitions": "",
+      "proposition": "abbrev R26 (declaredPreprocess : Preprocess) (preprocessTrainCall : Call) : Prop :=\n  preprocessTrainCall = { functionName := declaredPreprocess.functionName, arguments := declaredPreprocess.arguments }",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -586,12 +601,12 @@
       }
     },
     {
-      "id": "R26",
+      "id": "R27",
       "parent": "C05",
       "group": "データセットの前処理",
       "explanation": "検証される、前処理に渡されたデータのチェックサムは、受け取るデータのチェックサムと一致する。",
       "definitions": "",
-      "proposition": "abbrev R26 (receivedData preprocessTrainInputChecksum : String) : Prop :=\n  preprocessTrainInputChecksum = receivedData",
+      "proposition": "abbrev R27 (receivedData preprocessTrainInputChecksum : String) : Prop :=\n  preprocessTrainInputChecksum = receivedData",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -603,20 +618,20 @@
       "id": "C05",
       "parent": "C01",
       "group": "データセットの前処理",
-      "explanation": "データ D を、関数 F で前処理する（D = 検証される、読み込んだ訓練の画像。F = mnist_mlp.preprocess_images（引数は無い。仕様 S は「返した表の行は、画像の画素の値を、255 で割ったもの」））。\n- 共通の補題（L01）と、R21〜R26 が、すべて成り立つ",
-      "definitions": "/-- データ D を、関数 F で前処理する。 -/\nabbrev PreprocessesData.train (D : String) (F : Preprocess) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (preprocessTrainCall : Call)\n    (preprocessTrainInputChecksum : String) (preprocessedTrainChecksum : String)\n    (trainDataChecksums : List String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R21 artifact ∧\n  R22 artifact preprocessTrainCall preprocessTrainInputChecksum preprocessedTrainChecksum\n    trainDataChecksums ∧\n  R23 F ∧\n  R24 F ∧\n  R25 F preprocessTrainCall ∧\n  R26 D preprocessTrainInputChecksum",
+      "explanation": "データ D を、関数 F で前処理する（D = 検証される、読み込んだ訓練の画像。F = mnist_mlp.preprocess_images（引数は無い。仕様 S は「返した表の行は、画像の画素の値を、255 で割ったもの」））。\n- 共通の補題（L01）と、R22〜R27 が、すべて成り立つ",
+      "definitions": "/-- データ D を、関数 F で前処理する。 -/\nabbrev PreprocessesData.train (D : String) (F : Preprocess) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (preprocessTrainCall : Call)\n    (preprocessTrainInputChecksum : String) (preprocessedTrainChecksum : String)\n    (trainDataChecksums : List String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R22 artifact ∧\n  R23 artifact preprocessTrainCall preprocessTrainInputChecksum preprocessedTrainChecksum\n    trainDataChecksums ∧\n  R24 F ∧\n  R25 F ∧\n  R26 F preprocessTrainCall ∧\n  R27 D preprocessTrainInputChecksum",
       "proposition": "abbrev C05 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (preprocessTrainCall : Call)\n    (preprocessTrainInputChecksum : String) (preprocessedTrainChecksum : String)\n    (trainDataChecksums : List String) (loadedTrainImagesChecksum : String) : Prop :=\n  PreprocessesData.train loadedTrainImagesChecksum C05.value artifact verifiedCommit\n    declarationChecksumAtExperimentRunCommit declarationChecksumAtVerification preprocessTrainCall\n    preprocessTrainInputChecksum preprocessedTrainChecksum trainDataChecksums",
       "main": false,
       "kind": "derived",
       "verifier": "Lean",
       "premises": [
         "L01",
-        "R21",
         "R22",
         "R23",
         "R24",
         "R25",
-        "R26"
+        "R26",
+        "R27"
       ],
       "word": {
         "name": "PreprocessesData.train",
@@ -628,52 +643,36 @@
       }
     },
     {
-      "id": "R27",
+      "id": "R28",
       "parent": "C06",
       "group": "データセットの前処理",
       "explanation": "artifact に記録された前処理の値（関数の名前、引数、渡されたデータ、返したデータ、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。",
       "definitions": "/-- artifact に記録された前処理の値（関数の名前、引数、渡されたデータ、返したデータ、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。（中身の無い記号） -/\nopaque PreprocessTestRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R27 (artifact : Artifact) : Prop := PreprocessTestRecordIsActual artifact",
+      "proposition": "abbrev R28 (artifact : Artifact) : Prop := PreprocessTestRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R28",
+      "id": "R29",
       "parent": "C06",
       "group": "データセットの前処理",
       "explanation": "検証される値は、artifact から読み取った値である。",
       "definitions": "",
-      "proposition": "abbrev R28 (artifact : Artifact) (preprocessTestCall : Call) (preprocessTestInputChecksum : String)\n    (preprocessedTestChecksum : String) : Prop :=\n  ReadFrom artifact preprocessTestCall ∧ ReadFrom artifact preprocessTestInputChecksum ∧ ReadFrom\n  artifact preprocessedTestChecksum",
+      "proposition": "abbrev R29 (artifact : Artifact) (preprocessTestCall : Call) (preprocessTestInputChecksum : String)\n    (preprocessedTestChecksum : String) : Prop :=\n  ReadFrom artifact preprocessTestCall ∧ ReadFrom artifact preprocessTestInputChecksum ∧ ReadFrom\n  artifact preprocessedTestChecksum",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
       "axiom_kind": "read"
     },
     {
-      "id": "R29",
+      "id": "R30",
       "parent": "C06",
       "group": "データセットの前処理",
       "explanation": "仕様 S は、研究の指示（前処理の方法）を表す。",
       "definitions": "",
-      "proposition": "abbrev R29 (declaredPreprocess : Preprocess) : Prop := SpecificationRepresentsInstruction declaredPreprocess.specification",
-      "main": false,
-      "kind": "axiom",
-      "verifier": "形式化の忠実性検証（検証器が無い）",
-      "axiom_kind": "unverifiable",
-      "declared": {
-        "declaredPreprocess": "C06.value"
-      },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
-    },
-    {
-      "id": "R30",
-      "parent": "C06",
-      "group": "データセットの前処理",
-      "explanation": "宣言した前処理の関数のコードは、仕様 S のとおりに書かれている。",
-      "definitions": "",
-      "proposition": "abbrev R30 (declaredPreprocess : Preprocess) : Prop :=\n  FunctionCodeFollowsSpecification declaredPreprocess.functionName declaredPreprocess.specification",
+      "proposition": "abbrev R30 (declaredPreprocess : Preprocess) : Prop := SpecificationRepresentsInstruction declaredPreprocess.specification",
       "main": false,
       "kind": "axiom",
       "verifier": "形式化の忠実性検証（検証器が無い）",
@@ -687,9 +686,25 @@
       "id": "R31",
       "parent": "C06",
       "group": "データセットの前処理",
-      "explanation": "検証される関数の名前と引数は、宣言と一致する。",
+      "explanation": "宣言した前処理の関数のコードは、仕様 S のとおりに書かれている。",
       "definitions": "",
-      "proposition": "abbrev R31 (declaredPreprocess : Preprocess) (preprocessTestCall : Call) : Prop :=\n  preprocessTestCall = { functionName := declaredPreprocess.functionName, arguments := declaredPreprocess.arguments }",
+      "proposition": "abbrev R31 (declaredPreprocess : Preprocess) : Prop :=\n  FunctionCodeFollowsSpecification declaredPreprocess.functionName declaredPreprocess.specification",
+      "main": false,
+      "kind": "axiom",
+      "verifier": "形式化の忠実性検証（検証器が無い）",
+      "axiom_kind": "unverifiable",
+      "declared": {
+        "declaredPreprocess": "C06.value"
+      },
+      "unverifiable": "形式化の忠実性検証の検証器が無い"
+    },
+    {
+      "id": "R32",
+      "parent": "C06",
+      "group": "データセットの前処理",
+      "explanation": "検証されるテストデータの前処理の関数と引数は、その宣言と一致する。",
+      "definitions": "",
+      "proposition": "abbrev R32 (declaredPreprocess : Preprocess) (preprocessTestCall : Call) : Prop :=\n  preprocessTestCall = { functionName := declaredPreprocess.functionName, arguments := declaredPreprocess.arguments }",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -698,12 +713,12 @@
       }
     },
     {
-      "id": "R32",
+      "id": "R33",
       "parent": "C06",
       "group": "データセットの前処理",
       "explanation": "検証される、前処理に渡されたデータのチェックサムは、受け取るデータのチェックサムと一致する。",
       "definitions": "",
-      "proposition": "abbrev R32 (receivedData preprocessTestInputChecksum : String) : Prop :=\n  preprocessTestInputChecksum = receivedData",
+      "proposition": "abbrev R33 (receivedData preprocessTestInputChecksum : String) : Prop :=\n  preprocessTestInputChecksum = receivedData",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -715,20 +730,20 @@
       "id": "C06",
       "parent": "C01",
       "group": "データセットの前処理",
-      "explanation": "データ D を、関数 F で前処理する（D = 検証される、読み込んだテストの画像。F = mnist_mlp.preprocess_images（引数は無い。仕様 S は「返した表の行は、画像の画素の値を、255 で割ったもの」））。\n- 共通の補題（L01）と、R27〜R32 が、すべて成り立つ",
-      "definitions": "/-- データ D を、関数 F で前処理する。 -/\nabbrev PreprocessesData.test (D : String) (F : Preprocess) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (preprocessTestCall : Call)\n    (preprocessTestInputChecksum : String) (preprocessedTestChecksum : String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R27 artifact ∧\n  R28 artifact preprocessTestCall preprocessTestInputChecksum preprocessedTestChecksum ∧\n  R29 F ∧\n  R30 F ∧\n  R31 F preprocessTestCall ∧\n  R32 D preprocessTestInputChecksum",
+      "explanation": "データ D を、関数 F で前処理する（D = 検証される、読み込んだテストの画像。F = mnist_mlp.preprocess_images（引数は無い。仕様 S は「返した表の行は、画像の画素の値を、255 で割ったもの」））。\n- 共通の補題（L01）と、R28〜R33 が、すべて成り立つ",
+      "definitions": "/-- データ D を、関数 F で前処理する。 -/\nabbrev PreprocessesData.test (D : String) (F : Preprocess) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (preprocessTestCall : Call)\n    (preprocessTestInputChecksum : String) (preprocessedTestChecksum : String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R28 artifact ∧\n  R29 artifact preprocessTestCall preprocessTestInputChecksum preprocessedTestChecksum ∧\n  R30 F ∧\n  R31 F ∧\n  R32 F preprocessTestCall ∧\n  R33 D preprocessTestInputChecksum",
       "proposition": "abbrev C06 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (preprocessTestCall : Call)\n    (preprocessTestInputChecksum : String) (preprocessedTestChecksum : String)\n    (loadedTestImagesChecksum : String) : Prop :=\n  PreprocessesData.test loadedTestImagesChecksum C06.value artifact verifiedCommit\n    declarationChecksumAtExperimentRunCommit declarationChecksumAtVerification preprocessTestCall\n    preprocessTestInputChecksum preprocessedTestChecksum",
       "main": false,
       "kind": "derived",
       "verifier": "Lean",
       "premises": [
         "L01",
-        "R27",
         "R28",
         "R29",
         "R30",
         "R31",
-        "R32"
+        "R32",
+        "R33"
       ],
       "word": {
         "name": "PreprocessesData.test",
@@ -740,52 +755,36 @@
       }
     },
     {
-      "id": "R33",
+      "id": "R34",
       "parent": "C07",
       "group": "モデルの初期化",
-      "explanation": "artifact に記録された初期化の値（関数の名前、引数、返したモデル、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。",
-      "definitions": "/-- artifact に記録された初期化の値（関数の名前、引数、返したモデル、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。（中身の無い記号） -/\nopaque InitializeRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R33 (artifact : Artifact) : Prop := InitializeRecordIsActual artifact",
+      "explanation": "artifact に記録された初期化の値（関数の名前、引数、返したモデルの構造、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。",
+      "definitions": "/-- artifact に記録された初期化の値（関数の名前、引数、返したモデルの構造、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。（中身の無い記号） -/\nopaque InitializeRecordIsActual (artifact : Artifact) : Prop",
+      "proposition": "abbrev R34 (artifact : Artifact) : Prop := InitializeRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R34",
+      "id": "R35",
       "parent": "C07",
       "group": "モデルの初期化",
       "explanation": "検証される値は、artifact から読み取った値である。",
       "definitions": "",
-      "proposition": "abbrev R34 (artifact : Artifact) (initializeCall : Call) (initializedModel : Model)\n    (initializedModelChecksum : String) (initializeSeedCalls : List (String × String))\n    (initializeRandomGenerators : List String) : Prop :=\n  ReadFrom artifact initializeCall ∧ ReadFrom artifact initializedModel ∧ ReadFrom artifact\n  initializedModelChecksum ∧ ReadFrom artifact initializeSeedCalls ∧ ReadFrom artifact\n  initializeRandomGenerators",
+      "proposition": "abbrev R35 (artifact : Artifact) (initializeCall : Call) (initializedModel : Model)\n    (initializedModelChecksum : String) (initializeSeedCalls : List (String × String))\n    (initializeRandomGenerators : List String) : Prop :=\n  ReadFrom artifact initializeCall ∧ ReadFrom artifact initializedModel ∧ ReadFrom artifact\n  initializedModelChecksum ∧ ReadFrom artifact initializeSeedCalls ∧ ReadFrom artifact\n  initializeRandomGenerators",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
       "axiom_kind": "read"
     },
     {
-      "id": "R35",
+      "id": "R36",
       "parent": "C07",
       "group": "モデルの初期化",
       "explanation": "仕様 S は、研究の指示（初期化の方法）を表す。",
       "definitions": "",
-      "proposition": "abbrev R35 (declaredInitialize : Initialize) : Prop := SpecificationRepresentsInstruction declaredInitialize.specification",
-      "main": false,
-      "kind": "axiom",
-      "verifier": "形式化の忠実性検証（検証器が無い）",
-      "axiom_kind": "unverifiable",
-      "declared": {
-        "declaredInitialize": "C07.value"
-      },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
-    },
-    {
-      "id": "R36",
-      "parent": "C07",
-      "group": "モデルの初期化",
-      "explanation": "宣言した初期化の関数のコードは、仕様 S のとおりに書かれている。",
-      "definitions": "",
-      "proposition": "abbrev R36 (declaredInitialize : Initialize) : Prop :=\n  FunctionCodeFollowsSpecification declaredInitialize.functionName declaredInitialize.specification",
+      "proposition": "abbrev R36 (declaredInitialize : Initialize) : Prop := SpecificationRepresentsInstruction declaredInitialize.specification",
       "main": false,
       "kind": "axiom",
       "verifier": "形式化の忠実性検証（検証器が無い）",
@@ -799,9 +798,25 @@
       "id": "R37",
       "parent": "C07",
       "group": "モデルの初期化",
+      "explanation": "宣言した初期化の関数のコードは、仕様 S のとおりに書かれている。",
+      "definitions": "",
+      "proposition": "abbrev R37 (declaredInitialize : Initialize) : Prop :=\n  FunctionCodeFollowsSpecification declaredInitialize.functionName declaredInitialize.specification",
+      "main": false,
+      "kind": "axiom",
+      "verifier": "形式化の忠実性検証（検証器が無い）",
+      "axiom_kind": "unverifiable",
+      "declared": {
+        "declaredInitialize": "C07.value"
+      },
+      "unverifiable": "形式化の忠実性検証の検証器が無い"
+    },
+    {
+      "id": "R38",
+      "parent": "C07",
+      "group": "モデルの初期化",
       "explanation": "検証される関数の名前と引数は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R37 (declaredInitialize : Initialize) (initializeCall : Call) : Prop :=\n  initializeCall = { functionName := declaredInitialize.functionName, arguments := declaredInitialize.arguments }",
+      "proposition": "abbrev R38 (declaredInitialize : Initialize) (initializeCall : Call) : Prop :=\n  initializeCall = { functionName := declaredInitialize.functionName, arguments := declaredInitialize.arguments }",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -810,12 +825,12 @@
       }
     },
     {
-      "id": "R38",
+      "id": "R39",
       "parent": "C07",
       "group": "モデルの初期化",
-      "explanation": "検証される、初期化したモデルは、宣言したモデルと一致する。",
+      "explanation": "検証されるモデルの構造（層の種類と大きさ）は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R38 (declaredModel initializedModel : Model) : Prop :=\n  initializedModel = declaredModel",
+      "proposition": "abbrev R39 (declaredModel initializedModel : Model) : Prop :=\n  initializedModel = declaredModel",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -824,12 +839,12 @@
       }
     },
     {
-      "id": "R39",
+      "id": "R40",
       "parent": "C07",
       "group": "モデルの初期化",
       "explanation": "検証されるシードは、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R39 (declaredInitialize : Initialize) (initializeSeedCalls : List (String × String)) : Prop :=\n  initializeSeedCalls = declaredInitialize.seedCalls",
+      "proposition": "abbrev R40 (declaredInitialize : Initialize) (initializeSeedCalls : List (String × String)) : Prop :=\n  initializeSeedCalls = declaredInitialize.seedCalls",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -838,12 +853,12 @@
       }
     },
     {
-      "id": "R40",
+      "id": "R41",
       "parent": "C07",
       "group": "モデルの初期化",
       "explanation": "検証される乱数生成器（ライブラリの生成器の名前）は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R40 (declaredInitialize : Initialize) (initializeRandomGenerators : List String) : Prop :=\n  initializeRandomGenerators = [declaredInitialize.randomGenerator]",
+      "proposition": "abbrev R41 (declaredInitialize : Initialize) (initializeRandomGenerators : List String) : Prop :=\n  initializeRandomGenerators = [declaredInitialize.randomGenerator]",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -855,22 +870,22 @@
       "id": "C07",
       "parent": "C01",
       "group": "モデルの初期化",
-      "explanation": "モデル M を、関数 F で初期化する（M = torch.nn.modules.container.Sequential（層は Linear(in_features=784, out_features=128, bias=True)、ReLU()、Linear(in_features=128, out_features=10, bias=True)）。F = mnist_mlp.initialize_model（引数は seed=0。仕様 S は「各層の重みと偏りの初期値は、絶対値が、1 /√（その層の入力の数）以下」））。\n- 共通の補題（L01）と、R33〜R40 が、すべて成り立つ",
-      "definitions": "/-- モデル M を、関数 F で初期化する。 -/\nabbrev InitializesModel (M : Model) (F : Initialize) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (initializeCall : Call) (initializedModel : Model)\n    (initializedModelChecksum : String) (initializeSeedCalls : List (String × String))\n    (initializeRandomGenerators : List String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R33 artifact ∧\n  R34 artifact initializeCall initializedModel initializedModelChecksum initializeSeedCalls\n    initializeRandomGenerators ∧\n  R35 F ∧\n  R36 F ∧\n  R37 F initializeCall ∧\n  R38 M initializedModel ∧\n  R39 F initializeSeedCalls ∧\n  R40 F initializeRandomGenerators",
+      "explanation": "モデル M を、関数 F で初期化する（M = torch.nn.modules.container.Sequential（層は Linear(in_features=784, out_features=128, bias=True)、ReLU()、Linear(in_features=128, out_features=10, bias=True)）。F = mnist_mlp.initialize_model（引数は seed=0。仕様 S は「各層の重みと偏りの初期値は、絶対値が、1 /√（その層の入力の数）以下」））。\n- 共通の補題（L01）と、R34〜R41 が、すべて成り立つ",
+      "definitions": "/-- モデル M を、関数 F で初期化する。 -/\nabbrev InitializesModel (M : Model) (F : Initialize) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (initializeCall : Call) (initializedModel : Model)\n    (initializedModelChecksum : String) (initializeSeedCalls : List (String × String))\n    (initializeRandomGenerators : List String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R34 artifact ∧\n  R35 artifact initializeCall initializedModel initializedModelChecksum initializeSeedCalls\n    initializeRandomGenerators ∧\n  R36 F ∧\n  R37 F ∧\n  R38 F initializeCall ∧\n  R39 M initializedModel ∧\n  R40 F initializeSeedCalls ∧\n  R41 F initializeRandomGenerators",
       "proposition": "abbrev C07 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (initializeCall : Call) (initializedModel : Model)\n    (initializedModelChecksum : String) (initializeSeedCalls : List (String × String))\n    (initializeRandomGenerators : List String) : Prop :=\n  InitializesModel C07.model C07.value artifact verifiedCommit\n    declarationChecksumAtExperimentRunCommit declarationChecksumAtVerification initializeCall\n    initializedModel initializedModelChecksum initializeSeedCalls initializeRandomGenerators",
       "main": false,
       "kind": "derived",
       "verifier": "Lean",
       "premises": [
         "L01",
-        "R33",
         "R34",
         "R35",
         "R36",
         "R37",
         "R38",
         "R39",
-        "R40"
+        "R40",
+        "R41"
       ],
       "word": {
         "name": "InitializesModel",
@@ -882,52 +897,36 @@
       }
     },
     {
-      "id": "R41",
+      "id": "R42",
       "parent": "C08",
       "group": "学習・フィッティング",
-      "explanation": "artifact に記録された学習の値（関数の名前、引数（設定値）、渡されたモデル、渡されたデータ、繰り返した回数、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。",
-      "definitions": "/-- artifact に記録された学習の値（関数の名前、引数（設定値）、渡されたモデル、渡されたデータ、繰り返した回数、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。（中身の無い記号） -/\nopaque FitRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R41 (artifact : Artifact) : Prop := FitRecordIsActual artifact",
+      "explanation": "artifact に記録された学習の値（関数の名前、引数（設定値）、渡されたモデル、渡されたデータ、使われた最適化手法と損失関数、エポックごとの入力の行、繰り返した回数、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。",
+      "definitions": "/-- artifact に記録された学習の値（関数の名前、引数（設定値）、渡されたモデル、渡されたデータ、使われた最適化手法と損失関数、エポックごとの入力の行、繰り返した回数、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。（中身の無い記号） -/\nopaque FitRecordIsActual (artifact : Artifact) : Prop",
+      "proposition": "abbrev R42 (artifact : Artifact) : Prop := FitRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R42",
+      "id": "R43",
       "parent": "C08",
       "group": "学習・フィッティング",
       "explanation": "検証される値は、artifact から読み取った値である。",
       "definitions": "",
-      "proposition": "abbrev R42 (artifact : Artifact) (fitCall : Call) (fitModelChecksum : String)\n    (fitInputChecksums : List String) (fitInputSampleCount : ℕ) (fitForwardRowCount : ℕ)\n    (fitRowsAlsoInTestCount : ℕ) (fitSeedCalls : List (String × String))\n    (fitRandomGenerators : List String) (fittedModelChecksum : String) : Prop :=\n  ReadFrom artifact fitCall ∧ ReadFrom artifact fitModelChecksum ∧ ReadFrom artifact\n  fitInputChecksums ∧ ReadFrom artifact fitInputSampleCount ∧ ReadFrom artifact fitForwardRowCount\n  ∧ ReadFrom artifact fitRowsAlsoInTestCount ∧ ReadFrom artifact fitSeedCalls ∧ ReadFrom artifact\n  fitRandomGenerators ∧ ReadFrom artifact fittedModelChecksum",
+      "proposition": "abbrev R43 (artifact : Artifact) (fitCall : Call) (fitModelChecksum : String)\n    (fitInputChecksums : List String) (fitInputSampleCount : ℕ) (fitForwardRowCount : ℕ)\n    (fitEpochsUsingAllRows : ℕ) (fitOptimizers : List Optimizer) (fitLossFunctions : List String)\n    (fitRowsAlsoInTestCount : ℕ) (fitSeedCalls : List (String × String))\n    (fitRandomGenerators : List String) (fittedModelChecksum : String) : Prop :=\n  ReadFrom artifact fitCall ∧ ReadFrom artifact fitModelChecksum ∧ ReadFrom artifact\n  fitInputChecksums ∧ ReadFrom artifact fitInputSampleCount ∧ ReadFrom artifact fitForwardRowCount\n  ∧ ReadFrom artifact fitEpochsUsingAllRows ∧ ReadFrom artifact fitOptimizers ∧ ReadFrom artifact\n  fitLossFunctions ∧ ReadFrom artifact fitRowsAlsoInTestCount ∧ ReadFrom artifact fitSeedCalls ∧\n  ReadFrom artifact fitRandomGenerators ∧ ReadFrom artifact fittedModelChecksum",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
       "axiom_kind": "read"
     },
     {
-      "id": "R43",
+      "id": "R44",
       "parent": "C08",
       "group": "学習・フィッティング",
       "explanation": "仕様 S は、研究の指示（学習の方法）を表す。",
       "definitions": "",
-      "proposition": "abbrev R43 (declaredFit : Fit) : Prop := SpecificationRepresentsInstruction declaredFit.specification",
-      "main": false,
-      "kind": "axiom",
-      "verifier": "形式化の忠実性検証（検証器が無い）",
-      "axiom_kind": "unverifiable",
-      "declared": {
-        "declaredFit": "C08.value"
-      },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
-    },
-    {
-      "id": "R44",
-      "parent": "C08",
-      "group": "学習・フィッティング",
-      "explanation": "宣言した学習の関数のコードは、仕様 S のとおりに書かれている。",
-      "definitions": "",
-      "proposition": "abbrev R44 (declaredFit : Fit) : Prop :=\n  FunctionCodeFollowsSpecification declaredFit.functionName declaredFit.specification",
+      "proposition": "abbrev R44 (declaredFit : Fit) : Prop := SpecificationRepresentsInstruction declaredFit.specification",
       "main": false,
       "kind": "axiom",
       "verifier": "形式化の忠実性検証（検証器が無い）",
@@ -941,9 +940,25 @@
       "id": "R45",
       "parent": "C08",
       "group": "学習・フィッティング",
+      "explanation": "宣言した学習の関数のコードは、仕様 S のとおりに書かれている。",
+      "definitions": "",
+      "proposition": "abbrev R45 (declaredFit : Fit) : Prop :=\n  FunctionCodeFollowsSpecification declaredFit.functionName declaredFit.specification",
+      "main": false,
+      "kind": "axiom",
+      "verifier": "形式化の忠実性検証（検証器が無い）",
+      "axiom_kind": "unverifiable",
+      "declared": {
+        "declaredFit": "C08.value"
+      },
+      "unverifiable": "形式化の忠実性検証の検証器が無い"
+    },
+    {
+      "id": "R46",
+      "parent": "C08",
+      "group": "学習・フィッティング",
       "explanation": "検証される関数の名前と引数（設定値）は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R45 (declaredFit : Fit) (fitCall : Call) : Prop :=\n  fitCall = { functionName := declaredFit.functionName, arguments := declaredFit.arguments }",
+      "proposition": "abbrev R46 (declaredFit : Fit) (fitCall : Call) : Prop :=\n  fitCall = { functionName := declaredFit.functionName, arguments := declaredFit.arguments }",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -952,12 +967,26 @@
       }
     },
     {
-      "id": "R46",
+      "id": "R47",
+      "parent": "C08",
+      "group": "学習・フィッティング",
+      "explanation": "検証される最適化手法（名前、設定値）と損失関数は、宣言と一致する。",
+      "definitions": "",
+      "proposition": "abbrev R47 (declaredFit : Fit) (fitOptimizers : List Optimizer) (fitLossFunctions : List String) : Prop :=\n  fitOptimizers = [declaredFit.optimizer] ∧ fitLossFunctions = [declaredFit.lossFunction]",
+      "main": false,
+      "kind": "",
+      "verifier": "Lean",
+      "declared": {
+        "declaredFit": "C08.value"
+      }
+    },
+    {
+      "id": "R48",
       "parent": "C08",
       "group": "学習・フィッティング",
       "explanation": "検証される、学習に渡されたモデルのチェックサムは、受け取るモデルのチェックサムと一致する。",
       "definitions": "",
-      "proposition": "abbrev R46 (receivedModel fitModelChecksum : String) : Prop :=\n  fitModelChecksum = receivedModel",
+      "proposition": "abbrev R48 (receivedModel fitModelChecksum : String) : Prop :=\n  fitModelChecksum = receivedModel",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -966,12 +995,12 @@
       }
     },
     {
-      "id": "R47",
+      "id": "R49",
       "parent": "C08",
       "group": "学習・フィッティング",
       "explanation": "検証される、学習に渡されたデータのチェックサムは、受け取るデータのチェックサムと一致する。",
       "definitions": "",
-      "proposition": "abbrev R47 (receivedData fitInputChecksums : List String) : Prop :=\n  fitInputChecksums = receivedData",
+      "proposition": "abbrev R49 (receivedData fitInputChecksums : List String) : Prop :=\n  fitInputChecksums = receivedData",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -980,50 +1009,23 @@
       }
     },
     {
-      "id": "R48",
+      "id": "R50",
       "parent": "C08",
       "group": "学習・フィッティング",
       "explanation": "検証される、学習に渡されたデータに、テストデータの行は含まれていない。",
       "definitions": "",
-      "proposition": "abbrev R48 (fitRowsAlsoInTestCount : ℕ) : Prop :=\n  fitRowsAlsoInTestCount = 0",
+      "proposition": "abbrev R50 (fitRowsAlsoInTestCount : ℕ) : Prop :=\n  fitRowsAlsoInTestCount = 0",
       "main": false,
       "kind": "",
       "verifier": "Lean"
     },
     {
-      "id": "R49",
-      "parent": "C08",
-      "group": "学習・フィッティング",
-      "explanation": "agent は、テストデータの中身を閲覧していない。",
-      "definitions": "",
-      "proposition": "abbrev R49 : Prop := AgentDidNotViewTestData",
-      "main": false,
-      "kind": "axiom",
-      "verifier": "Agentのログを検証する（検証器が無い）",
-      "axiom_kind": "unverifiable",
-      "unverifiable": "Agent のログを検証する検証器が無い"
-    },
-    {
-      "id": "R50",
+      "id": "R51",
       "parent": "C08",
       "group": "学習・フィッティング",
       "explanation": "検証される、学習が繰り返された回数は、宣言したエポック数と一致する。",
       "definitions": "",
-      "proposition": "abbrev R50 (declaredFit : Fit) (fitInputSampleCount fitForwardRowCount : ℕ) : Prop :=\n  fitForwardRowCount = declaredFit.epochCount * fitInputSampleCount",
-      "main": false,
-      "kind": "",
-      "verifier": "Lean",
-      "declared": {
-        "declaredFit": "C08.value"
-      }
-    },
-    {
-      "id": "R51",
-      "parent": "C08",
-      "group": "学習・フィッティング",
-      "explanation": "検証されるシードは、宣言と一致する。",
-      "definitions": "",
-      "proposition": "abbrev R51 (declaredFit : Fit) (fitSeedCalls : List (String × String)) : Prop :=\n  fitSeedCalls = declaredFit.seedCalls",
+      "proposition": "abbrev R51 (declaredFit : Fit) (fitInputSampleCount fitForwardRowCount : ℕ) : Prop :=\n  fitForwardRowCount = declaredFit.epochCount * fitInputSampleCount",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1035,9 +1037,37 @@
       "id": "R52",
       "parent": "C08",
       "group": "学習・フィッティング",
+      "explanation": "どのエポックでも、検証される学習の入力の行は、検証される訓練データの行と一致する。",
+      "definitions": "",
+      "proposition": "abbrev R52 (declaredFit : Fit) (fitEpochsUsingAllRows : ℕ) : Prop :=\n  fitEpochsUsingAllRows = declaredFit.epochCount",
+      "main": false,
+      "kind": "",
+      "verifier": "Lean",
+      "declared": {
+        "declaredFit": "C08.value"
+      }
+    },
+    {
+      "id": "R53",
+      "parent": "C08",
+      "group": "学習・フィッティング",
+      "explanation": "検証されるシードは、宣言と一致する。",
+      "definitions": "",
+      "proposition": "abbrev R53 (declaredFit : Fit) (fitSeedCalls : List (String × String)) : Prop :=\n  fitSeedCalls = declaredFit.seedCalls",
+      "main": false,
+      "kind": "",
+      "verifier": "Lean",
+      "declared": {
+        "declaredFit": "C08.value"
+      }
+    },
+    {
+      "id": "R54",
+      "parent": "C08",
+      "group": "学習・フィッティング",
       "explanation": "検証される乱数生成器（ライブラリの生成器の名前）は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R52 (declaredFit : Fit) (fitRandomGenerators : List String) : Prop :=\n  fitRandomGenerators = [declaredFit.randomGenerator]",
+      "proposition": "abbrev R54 (declaredFit : Fit) (fitRandomGenerators : List String) : Prop :=\n  fitRandomGenerators = [declaredFit.randomGenerator]",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1049,15 +1079,14 @@
       "id": "C08",
       "parent": "C01",
       "group": "学習・フィッティング",
-      "explanation": "モデル M を、データ D で、関数 F で学習する（M = 検証される、初期化したモデル。D = 検証される、前処理した訓練の画像と、読み込んだ訓練のラベル。F = mnist_mlp.train_model（引数は epochs=3、batch_size=64、learning_rate=0.1、seed=0。仕様 S は「エポックごとに、訓練データの全件を並べ替えて、ミニバッチに分ける。ミニバッチごとに、交差エントロピーの平均の勾配に学習率を掛けて、パラメータから引く」））。\n- 共通の補題（L01）と、R41〜R52 が、すべて成り立つ",
-      "definitions": "/-- モデル M を、データ D で、関数 F で学習する。 -/\nabbrev FitsModel (M : String) (D : List String) (F : Fit) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (fitCall : Call) (fitModelChecksum : String)\n    (fitInputChecksums : List String) (fitInputSampleCount : ℕ) (fitForwardRowCount : ℕ)\n    (fitRowsAlsoInTestCount : ℕ) (fitSeedCalls : List (String × String))\n    (fitRandomGenerators : List String) (fittedModelChecksum : String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R41 artifact ∧\n  R42 artifact fitCall fitModelChecksum fitInputChecksums fitInputSampleCount fitForwardRowCount\n    fitRowsAlsoInTestCount fitSeedCalls fitRandomGenerators fittedModelChecksum ∧\n  R43 F ∧\n  R44 F ∧\n  R45 F fitCall ∧\n  R46 M fitModelChecksum ∧\n  R47 D fitInputChecksums ∧\n  R48 fitRowsAlsoInTestCount ∧\n  R49 ∧\n  R50 F fitInputSampleCount fitForwardRowCount ∧\n  R51 F fitSeedCalls ∧\n  R52 F fitRandomGenerators",
-      "proposition": "abbrev C08 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (fitCall : Call) (fitModelChecksum : String)\n    (fitInputChecksums : List String) (fitInputSampleCount : ℕ) (fitForwardRowCount : ℕ)\n    (fitRowsAlsoInTestCount : ℕ) (fitSeedCalls : List (String × String))\n    (fitRandomGenerators : List String) (fittedModelChecksum : String)\n    (initializedModelChecksum : String) (trainDataChecksums : List String) : Prop :=\n  FitsModel initializedModelChecksum trainDataChecksums C08.value artifact verifiedCommit\n    declarationChecksumAtExperimentRunCommit declarationChecksumAtVerification fitCall\n    fitModelChecksum fitInputChecksums fitInputSampleCount fitForwardRowCount\n    fitRowsAlsoInTestCount fitSeedCalls fitRandomGenerators fittedModelChecksum",
+      "explanation": "モデル M を、データ D で、関数 F で学習する（M = 検証される、初期化したモデル。D = 検証される、前処理した訓練の画像と、読み込んだ訓練のラベル。F = mnist_mlp.train_model（引数は epochs=3、batch_size=64、learning_rate=0.1、seed=0。仕様 S は「エポックごとに、訓練データの全件を並べ替えて、ミニバッチに分ける。ミニバッチごとに、交差エントロピーの平均の勾配に学習率を掛けて、パラメータから引く」））。\n- 共通の補題（L01）と、R42〜R54 が、すべて成り立つ",
+      "definitions": "/-- モデル M を、データ D で、関数 F で学習する。 -/\nabbrev FitsModel (M : String) (D : List String) (F : Fit) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (fitCall : Call) (fitModelChecksum : String)\n    (fitInputChecksums : List String) (fitInputSampleCount : ℕ) (fitForwardRowCount : ℕ)\n    (fitEpochsUsingAllRows : ℕ) (fitOptimizers : List Optimizer) (fitLossFunctions : List String)\n    (fitRowsAlsoInTestCount : ℕ) (fitSeedCalls : List (String × String))\n    (fitRandomGenerators : List String) (fittedModelChecksum : String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R42 artifact ∧\n  R43 artifact fitCall fitModelChecksum fitInputChecksums fitInputSampleCount fitForwardRowCount\n    fitEpochsUsingAllRows fitOptimizers fitLossFunctions fitRowsAlsoInTestCount fitSeedCalls\n    fitRandomGenerators fittedModelChecksum ∧\n  R44 F ∧\n  R45 F ∧\n  R46 F fitCall ∧\n  R47 F fitOptimizers fitLossFunctions ∧\n  R48 M fitModelChecksum ∧\n  R49 D fitInputChecksums ∧\n  R50 fitRowsAlsoInTestCount ∧\n  R51 F fitInputSampleCount fitForwardRowCount ∧\n  R52 F fitEpochsUsingAllRows ∧\n  R53 F fitSeedCalls ∧\n  R54 F fitRandomGenerators",
+      "proposition": "abbrev C08 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (fitCall : Call) (fitModelChecksum : String)\n    (fitInputChecksums : List String) (fitInputSampleCount : ℕ) (fitForwardRowCount : ℕ)\n    (fitEpochsUsingAllRows : ℕ) (fitOptimizers : List Optimizer) (fitLossFunctions : List String)\n    (fitRowsAlsoInTestCount : ℕ) (fitSeedCalls : List (String × String))\n    (fitRandomGenerators : List String) (fittedModelChecksum : String)\n    (initializedModelChecksum : String) (trainDataChecksums : List String) : Prop :=\n  FitsModel initializedModelChecksum trainDataChecksums C08.value artifact verifiedCommit\n    declarationChecksumAtExperimentRunCommit declarationChecksumAtVerification fitCall\n    fitModelChecksum fitInputChecksums fitInputSampleCount fitForwardRowCount fitEpochsUsingAllRows\n    fitOptimizers fitLossFunctions fitRowsAlsoInTestCount fitSeedCalls fitRandomGenerators\n    fittedModelChecksum",
       "main": false,
       "kind": "derived",
       "verifier": "Lean",
       "premises": [
         "L01",
-        "R41",
         "R42",
         "R43",
         "R44",
@@ -1068,7 +1097,9 @@
         "R49",
         "R50",
         "R51",
-        "R52"
+        "R52",
+        "R53",
+        "R54"
       ],
       "word": {
         "name": "FitsModel",
@@ -1081,36 +1112,36 @@
       }
     },
     {
-      "id": "R53",
+      "id": "R55",
       "parent": "C09",
       "group": "推論・予測",
-      "explanation": "artifact に記録された推論の値（関数の名前、引数（設定値）、渡されたモデル、渡されたデータ、返した予測値、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。",
-      "definitions": "/-- artifact に記録された推論の値（関数の名前、引数（設定値）、渡されたモデル、渡されたデータ、返した予測値、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。（中身の無い記号） -/\nopaque PredictRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R53 (artifact : Artifact) : Prop := PredictRecordIsActual artifact",
+      "explanation": "artifact に記録された推論の値（関数の名前、引数（設定値）、渡されたモデル、推論の後のモデル、推論のモード、渡されたデータ、返した予測値、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。",
+      "definitions": "/-- artifact に記録された推論の値（関数の名前、引数（設定値）、渡されたモデル、推論の後のモデル、推論のモード、渡されたデータ、返した予測値、渡されたシード、使われた乱数生成器の名前）は、実際の実験で使われたものである（プロセスの中で記録する）。（中身の無い記号） -/\nopaque PredictRecordIsActual (artifact : Artifact) : Prop",
+      "proposition": "abbrev R55 (artifact : Artifact) : Prop := PredictRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R54",
+      "id": "R56",
       "parent": "C09",
       "group": "推論・予測",
       "explanation": "検証される値は、artifact から読み取った値である。",
       "definitions": "",
-      "proposition": "abbrev R54 (artifact : Artifact) (predictCall : Call) (predictModelChecksum : String)\n    (predictInputChecksum : String) (predictInputChecksums : List String)\n    (predictOutputChecksum : String) : Prop :=\n  ReadFrom artifact predictCall ∧ ReadFrom artifact predictModelChecksum ∧ ReadFrom artifact\n  predictInputChecksum ∧ ReadFrom artifact predictInputChecksums ∧ ReadFrom artifact\n  predictOutputChecksum",
+      "proposition": "abbrev R56 (artifact : Artifact) (predictCall : Call) (predictModelChecksum : String)\n    (predictInputChecksum : String) (predictInputChecksums : List String)\n    (predictOutputChecksum : String) (predictModelChecksumAfter : String)\n    (predictTrainingModes : List Bool) : Prop :=\n  ReadFrom artifact predictCall ∧ ReadFrom artifact predictModelChecksum ∧ ReadFrom artifact\n  predictInputChecksum ∧ ReadFrom artifact predictInputChecksums ∧ ReadFrom artifact\n  predictOutputChecksum ∧ ReadFrom artifact predictModelChecksumAfter ∧ ReadFrom artifact\n  predictTrainingModes",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
       "axiom_kind": "read"
     },
     {
-      "id": "R55",
+      "id": "R57",
       "parent": "C09",
       "group": "推論・予測",
       "explanation": "仕様 S は、研究の指示（推論の方法）を表す。",
       "definitions": "",
-      "proposition": "abbrev R55 (declaredPredict : Predict) : Prop := SpecificationRepresentsInstruction declaredPredict.specification",
+      "proposition": "abbrev R57 (declaredPredict : Predict) : Prop := SpecificationRepresentsInstruction declaredPredict.specification",
       "main": false,
       "kind": "axiom",
       "verifier": "形式化の忠実性検証（検証器が無い）",
@@ -1121,12 +1152,12 @@
       "unverifiable": "形式化の忠実性検証の検証器が無い"
     },
     {
-      "id": "R56",
+      "id": "R58",
       "parent": "C09",
       "group": "推論・予測",
       "explanation": "宣言した推論の関数のコードは、仕様 S のとおりに書かれている。",
       "definitions": "",
-      "proposition": "abbrev R56 (declaredPredict : Predict) : Prop :=\n  FunctionCodeFollowsSpecification declaredPredict.functionName declaredPredict.specification",
+      "proposition": "abbrev R58 (declaredPredict : Predict) : Prop :=\n  FunctionCodeFollowsSpecification declaredPredict.functionName declaredPredict.specification",
       "main": false,
       "kind": "axiom",
       "verifier": "形式化の忠実性検証（検証器が無い）",
@@ -1137,12 +1168,12 @@
       "unverifiable": "形式化の忠実性検証の検証器が無い"
     },
     {
-      "id": "R57",
+      "id": "R59",
       "parent": "C09",
       "group": "推論・予測",
       "explanation": "検証される関数の名前と引数（設定値）は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R57 (declaredPredict : Predict) (predictCall : Call) : Prop :=\n  predictCall = { functionName := declaredPredict.functionName, arguments := declaredPredict.arguments }",
+      "proposition": "abbrev R59 (declaredPredict : Predict) (predictCall : Call) : Prop :=\n  predictCall = { functionName := declaredPredict.functionName, arguments := declaredPredict.arguments }",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1151,12 +1182,12 @@
       }
     },
     {
-      "id": "R58",
+      "id": "R60",
       "parent": "C09",
       "group": "推論・予測",
       "explanation": "検証される、推論に渡されたモデルのチェックサムは、受け取るモデルのチェックサムと一致する。",
       "definitions": "",
-      "proposition": "abbrev R58 (receivedModel predictModelChecksum : String) : Prop :=\n  predictModelChecksum = receivedModel",
+      "proposition": "abbrev R60 (receivedModel predictModelChecksum : String) : Prop :=\n  predictModelChecksum = receivedModel",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1165,12 +1196,12 @@
       }
     },
     {
-      "id": "R59",
+      "id": "R61",
       "parent": "C09",
       "group": "推論・予測",
       "explanation": "検証される、推論に渡されたデータのチェックサムは、受け取るデータのチェックサムと一致する。",
       "definitions": "",
-      "proposition": "abbrev R59 (receivedData predictInputChecksum : String) : Prop :=\n  predictInputChecksum = receivedData",
+      "proposition": "abbrev R61 (receivedData predictInputChecksum : String) : Prop :=\n  predictInputChecksum = receivedData",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1179,36 +1210,63 @@
       }
     },
     {
-      "id": "R60",
+      "id": "R62",
       "parent": "C09",
       "group": "推論・予測",
       "explanation": "検証される、推論に渡されたデータに、テストデータの目的変数は含まれていない。",
       "definitions": "",
-      "proposition": "abbrev R60 (loadedTestLabelsChecksum : String) (predictInputChecksums : List String) : Prop :=\n  loadedTestLabelsChecksum ∉ predictInputChecksums",
+      "proposition": "abbrev R62 (loadedTestLabelsChecksum : String) (predictInputChecksums : List String) : Prop :=\n  loadedTestLabelsChecksum ∉ predictInputChecksums",
       "main": false,
       "kind": "",
       "verifier": "Lean"
     },
     {
+      "id": "R63",
+      "parent": "C09",
+      "group": "推論・予測",
+      "explanation": "検証される推論の後のモデルは、検証される推論の前のモデルと一致する。",
+      "definitions": "",
+      "proposition": "abbrev R63 (predictModelChecksum predictModelChecksumAfter : String) : Prop :=\n  predictModelChecksumAfter = predictModelChecksum",
+      "main": false,
+      "kind": "",
+      "verifier": "Lean"
+    },
+    {
+      "id": "R64",
+      "parent": "C09",
+      "group": "推論・予測",
+      "explanation": "検証される推論のモード（学習モードか、評価モードか）は、宣言と一致する。",
+      "definitions": "",
+      "proposition": "abbrev R64 (declaredPredict : Predict) (predictTrainingModes : List Bool) : Prop :=\n  predictTrainingModes = [declaredPredict.trainingMode]",
+      "main": false,
+      "kind": "",
+      "verifier": "Lean",
+      "declared": {
+        "declaredPredict": "C09.value"
+      }
+    },
+    {
       "id": "C09",
       "parent": "C01",
       "group": "推論・予測",
-      "explanation": "モデル M で、データ D を、関数 F で推論する（M = 検証される、学習が終わった時点のモデル。D = 検証される、前処理したテストの画像。F = mnist_mlp.predict_labels（引数は無い。仕様 S は「予測は、モデルの出力が最も大きいクラス」））。\n- 共通の補題（L01）と、R53〜R60 が、すべて成り立つ",
-      "definitions": "/-- モデル M で、データ D を、関数 F で推論する。 -/\nabbrev PredictsWithModel (M : String) (D : String) (F : Predict) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (predictCall : Call)\n    (predictModelChecksum : String) (predictInputChecksum : String)\n    (predictInputChecksums : List String) (predictOutputChecksum : String)\n    (loadedTestLabelsChecksum : String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R53 artifact ∧\n  R54 artifact predictCall predictModelChecksum predictInputChecksum predictInputChecksums\n    predictOutputChecksum ∧\n  R55 F ∧\n  R56 F ∧\n  R57 F predictCall ∧\n  R58 M predictModelChecksum ∧\n  R59 D predictInputChecksum ∧\n  R60 loadedTestLabelsChecksum predictInputChecksums",
-      "proposition": "abbrev C09 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (predictCall : Call)\n    (predictModelChecksum : String) (predictInputChecksum : String)\n    (predictInputChecksums : List String) (predictOutputChecksum : String)\n    (loadedTestLabelsChecksum : String) (fittedModelChecksum : String)\n    (preprocessedTestChecksum : String) : Prop :=\n  PredictsWithModel fittedModelChecksum preprocessedTestChecksum C09.value artifact verifiedCommit\n    declarationChecksumAtExperimentRunCommit declarationChecksumAtVerification predictCall\n    predictModelChecksum predictInputChecksum predictInputChecksums predictOutputChecksum\n    loadedTestLabelsChecksum",
+      "explanation": "モデル M で、データ D を、関数 F で推論する（M = 検証される、学習が終わった時点のモデル。D = 検証される、前処理したテストの画像。F = mnist_mlp.predict_labels（引数は無い。仕様 S は「予測は、モデルの出力が最も大きいクラス」））。\n- 共通の補題（L01）と、R55〜R64 が、すべて成り立つ",
+      "definitions": "/-- モデル M で、データ D を、関数 F で推論する。 -/\nabbrev PredictsWithModel (M : String) (D : String) (F : Predict) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (predictCall : Call)\n    (predictModelChecksum : String) (predictInputChecksum : String)\n    (predictInputChecksums : List String) (predictOutputChecksum : String)\n    (predictModelChecksumAfter : String) (predictTrainingModes : List Bool)\n    (loadedTestLabelsChecksum : String) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R55 artifact ∧\n  R56 artifact predictCall predictModelChecksum predictInputChecksum predictInputChecksums\n    predictOutputChecksum predictModelChecksumAfter predictTrainingModes ∧\n  R57 F ∧\n  R58 F ∧\n  R59 F predictCall ∧\n  R60 M predictModelChecksum ∧\n  R61 D predictInputChecksum ∧\n  R62 loadedTestLabelsChecksum predictInputChecksums ∧\n  R63 predictModelChecksum predictModelChecksumAfter ∧\n  R64 F predictTrainingModes",
+      "proposition": "abbrev C09 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (predictCall : Call)\n    (predictModelChecksum : String) (predictInputChecksum : String)\n    (predictInputChecksums : List String) (predictOutputChecksum : String)\n    (predictModelChecksumAfter : String) (predictTrainingModes : List Bool)\n    (loadedTestLabelsChecksum : String) (fittedModelChecksum : String)\n    (preprocessedTestChecksum : String) : Prop :=\n  PredictsWithModel fittedModelChecksum preprocessedTestChecksum C09.value artifact verifiedCommit\n    declarationChecksumAtExperimentRunCommit declarationChecksumAtVerification predictCall\n    predictModelChecksum predictInputChecksum predictInputChecksums predictOutputChecksum\n    predictModelChecksumAfter predictTrainingModes loadedTestLabelsChecksum",
       "main": false,
       "kind": "derived",
       "verifier": "Lean",
       "premises": [
         "L01",
-        "R53",
-        "R54",
         "R55",
         "R56",
         "R57",
         "R58",
         "R59",
-        "R60"
+        "R60",
+        "R61",
+        "R62",
+        "R63",
+        "R64"
       ],
       "word": {
         "name": "PredictsWithModel",
@@ -1221,36 +1279,36 @@
       }
     },
     {
-      "id": "R61",
+      "id": "R65",
       "parent": "C10",
       "group": "評価指標の計算",
       "explanation": "artifact に記録された評価指標の値（関数の名前、引数（設定値）、渡された予測値、渡された目的変数、返した値）は、実際の実験で使われたものである（プロセスの中で記録する）。",
       "definitions": "/-- artifact に記録された評価指標の値（関数の名前、引数（設定値）、渡された予測値、渡された目的変数、返した値）は、実際の実験で使われたものである（プロセスの中で記録する）。（中身の無い記号） -/\nopaque MetricRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R61 (artifact : Artifact) : Prop := MetricRecordIsActual artifact",
+      "proposition": "abbrev R65 (artifact : Artifact) : Prop := MetricRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R62",
+      "id": "R66",
       "parent": "C10",
       "group": "評価指標の計算",
       "explanation": "検証される値は、artifact から読み取った値である。",
       "definitions": "",
-      "proposition": "abbrev R62 (artifact : Artifact) (metricCall : Call) (metricPredictionChecksum : String)\n    (metricTargetChecksum : String) (metricTargetSampleCount : ℕ) (metricPredictionSampleCount : ℕ)\n    (verifiedTestAccuracy : ℚ) (outputTestAccuracy : ℚ) : Prop :=\n  ReadFrom artifact metricCall ∧ ReadFrom artifact metricPredictionChecksum ∧ ReadFrom artifact\n  metricTargetChecksum ∧ ReadFrom artifact metricTargetSampleCount ∧ ReadFrom artifact\n  metricPredictionSampleCount ∧ ReadFrom artifact verifiedTestAccuracy ∧ ReadFrom artifact\n  outputTestAccuracy",
+      "proposition": "abbrev R66 (artifact : Artifact) (metricCall : Call) (metricPredictionChecksum : String)\n    (metricTargetChecksum : String) (metricTargetSampleCount : ℕ) (metricPredictionSampleCount : ℕ)\n    (verifiedTestAccuracy : ℚ) (outputTestAccuracy : ℚ) : Prop :=\n  ReadFrom artifact metricCall ∧ ReadFrom artifact metricPredictionChecksum ∧ ReadFrom artifact\n  metricTargetChecksum ∧ ReadFrom artifact metricTargetSampleCount ∧ ReadFrom artifact\n  metricPredictionSampleCount ∧ ReadFrom artifact verifiedTestAccuracy ∧ ReadFrom artifact\n  outputTestAccuracy",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
       "axiom_kind": "read"
     },
     {
-      "id": "R63",
+      "id": "R67",
       "parent": "C10",
       "group": "評価指標の計算",
       "explanation": "仕様 S は、研究の指示（評価指標の計算の方法）を表す。",
       "definitions": "",
-      "proposition": "abbrev R63 (declaredMetric : Metric) : Prop := SpecificationRepresentsInstruction declaredMetric.specification",
+      "proposition": "abbrev R67 (declaredMetric : Metric) : Prop := SpecificationRepresentsInstruction declaredMetric.specification",
       "main": false,
       "kind": "axiom",
       "verifier": "形式化の忠実性検証（検証器が無い）",
@@ -1261,12 +1319,12 @@
       "unverifiable": "形式化の忠実性検証の検証器が無い"
     },
     {
-      "id": "R64",
+      "id": "R68",
       "parent": "C10",
       "group": "評価指標の計算",
       "explanation": "宣言した評価指標の関数のコードは、仕様 S のとおりに書かれている。",
       "definitions": "",
-      "proposition": "abbrev R64 (declaredMetric : Metric) : Prop :=\n  FunctionCodeFollowsSpecification declaredMetric.functionName declaredMetric.specification",
+      "proposition": "abbrev R68 (declaredMetric : Metric) : Prop :=\n  FunctionCodeFollowsSpecification declaredMetric.functionName declaredMetric.specification",
       "main": false,
       "kind": "axiom",
       "verifier": "形式化の忠実性検証（検証器が無い）",
@@ -1277,12 +1335,12 @@
       "unverifiable": "形式化の忠実性検証の検証器が無い"
     },
     {
-      "id": "R65",
+      "id": "R69",
       "parent": "C10",
       "group": "評価指標の計算",
       "explanation": "検証される関数の名前と引数（設定値）は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R65 (declaredMetric : Metric) (metricCall : Call) : Prop :=\n  metricCall = { functionName := declaredMetric.functionName, arguments := declaredMetric.arguments }",
+      "proposition": "abbrev R69 (declaredMetric : Metric) (metricCall : Call) : Prop :=\n  metricCall = { functionName := declaredMetric.functionName, arguments := declaredMetric.arguments }",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1291,12 +1349,12 @@
       }
     },
     {
-      "id": "R66",
+      "id": "R70",
       "parent": "C10",
       "group": "評価指標の計算",
       "explanation": "検証される、評価指標の計算に渡された予測値のチェックサムは、受け取る予測値のチェックサムと一致する。",
       "definitions": "",
-      "proposition": "abbrev R66 (receivedPrediction metricPredictionChecksum : String) : Prop :=\n  metricPredictionChecksum = receivedPrediction",
+      "proposition": "abbrev R70 (receivedPrediction metricPredictionChecksum : String) : Prop :=\n  metricPredictionChecksum = receivedPrediction",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1305,12 +1363,12 @@
       }
     },
     {
-      "id": "R67",
+      "id": "R71",
       "parent": "C10",
       "group": "評価指標の計算",
       "explanation": "検証される、評価指標の計算に渡された目的変数のチェックサムは、受け取る正解のチェックサムと一致する。",
       "definitions": "",
-      "proposition": "abbrev R67 (receivedTarget metricTargetChecksum : String) : Prop :=\n  metricTargetChecksum = receivedTarget",
+      "proposition": "abbrev R71 (receivedTarget metricTargetChecksum : String) : Prop :=\n  metricTargetChecksum = receivedTarget",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1319,23 +1377,23 @@
       }
     },
     {
-      "id": "R68",
+      "id": "R72",
       "parent": "C10",
       "group": "評価指標の計算",
       "explanation": "検証される、評価指標の計算に渡された目的変数の件数は、検証される、渡された予測値の件数と一致する。",
       "definitions": "",
-      "proposition": "abbrev R68 (metricTargetSampleCount metricPredictionSampleCount : ℕ) : Prop :=\n  metricTargetSampleCount = metricPredictionSampleCount",
+      "proposition": "abbrev R72 (metricTargetSampleCount metricPredictionSampleCount : ℕ) : Prop :=\n  metricTargetSampleCount = metricPredictionSampleCount",
       "main": false,
       "kind": "",
       "verifier": "Lean"
     },
     {
-      "id": "R69",
+      "id": "R73",
       "parent": "C10",
       "group": "評価指標の計算",
       "explanation": "検証される正解率は、実験コードが出力した正解率と一致する。",
       "definitions": "",
-      "proposition": "abbrev R69 (verifiedTestAccuracy outputTestAccuracy : ℚ) : Prop :=\n  verifiedTestAccuracy = outputTestAccuracy",
+      "proposition": "abbrev R73 (verifiedTestAccuracy outputTestAccuracy : ℚ) : Prop :=\n  verifiedTestAccuracy = outputTestAccuracy",
       "main": false,
       "kind": "",
       "verifier": "Lean"
@@ -1344,23 +1402,23 @@
       "id": "C10",
       "parent": "C01",
       "group": "評価指標の計算",
-      "explanation": "予測値 P と正解 Y から、評価指標を、関数 F で計算する（P = 検証される、推論が返した予測。Y = 検証される、読み込んだテストのラベル。F = mnist_mlp.compute_accuracy（引数は無い。仕様 S は「返した値は、予測と正解が一致した件数を、件数で割ったもの」））。\n- 共通の補題（L01）と、R61〜R69 が、すべて成り立つ",
-      "definitions": "/-- 予測値 P と正解 Y から、評価指標を、関数 F で計算する。 -/\nabbrev ComputesMetric (P : String) (Y : String) (F : Metric) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (metricCall : Call)\n    (metricPredictionChecksum : String) (metricTargetChecksum : String)\n    (metricTargetSampleCount : ℕ) (metricPredictionSampleCount : ℕ) (verifiedTestAccuracy : ℚ)\n    (outputTestAccuracy : ℚ) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R61 artifact ∧\n  R62 artifact metricCall metricPredictionChecksum metricTargetChecksum metricTargetSampleCount\n    metricPredictionSampleCount verifiedTestAccuracy outputTestAccuracy ∧\n  R63 F ∧\n  R64 F ∧\n  R65 F metricCall ∧\n  R66 P metricPredictionChecksum ∧\n  R67 Y metricTargetChecksum ∧\n  R68 metricTargetSampleCount metricPredictionSampleCount ∧\n  R69 verifiedTestAccuracy outputTestAccuracy",
+      "explanation": "予測値 P と正解 Y から、評価指標を、関数 F で計算する（P = 検証される、推論が返した予測。Y = 検証される、読み込んだテストのラベル。F = mnist_mlp.compute_accuracy（引数は無い。仕様 S は「返した値は、予測と正解が一致した件数を、件数で割ったもの」））。\n- 共通の補題（L01）と、R65〜R73 が、すべて成り立つ",
+      "definitions": "/-- 予測値 P と正解 Y から、評価指標を、関数 F で計算する。 -/\nabbrev ComputesMetric (P : String) (Y : String) (F : Metric) (artifact : Artifact)\n    (verifiedCommit : String) (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (metricCall : Call)\n    (metricPredictionChecksum : String) (metricTargetChecksum : String)\n    (metricTargetSampleCount : ℕ) (metricPredictionSampleCount : ℕ) (verifiedTestAccuracy : ℚ)\n    (outputTestAccuracy : ℚ) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R65 artifact ∧\n  R66 artifact metricCall metricPredictionChecksum metricTargetChecksum metricTargetSampleCount\n    metricPredictionSampleCount verifiedTestAccuracy outputTestAccuracy ∧\n  R67 F ∧\n  R68 F ∧\n  R69 F metricCall ∧\n  R70 P metricPredictionChecksum ∧\n  R71 Y metricTargetChecksum ∧\n  R72 metricTargetSampleCount metricPredictionSampleCount ∧\n  R73 verifiedTestAccuracy outputTestAccuracy",
       "proposition": "abbrev C10 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (metricCall : Call)\n    (metricPredictionChecksum : String) (metricTargetChecksum : String)\n    (metricTargetSampleCount : ℕ) (metricPredictionSampleCount : ℕ) (verifiedTestAccuracy : ℚ)\n    (outputTestAccuracy : ℚ) (predictOutputChecksum : String) (loadedTestLabelsChecksum : String) : Prop :=\n  ComputesMetric predictOutputChecksum loadedTestLabelsChecksum C10.value artifact verifiedCommit\n    declarationChecksumAtExperimentRunCommit declarationChecksumAtVerification metricCall\n    metricPredictionChecksum metricTargetChecksum metricTargetSampleCount\n    metricPredictionSampleCount verifiedTestAccuracy outputTestAccuracy",
       "main": false,
       "kind": "derived",
       "verifier": "Lean",
       "premises": [
         "L01",
-        "R61",
-        "R62",
-        "R63",
-        "R64",
         "R65",
         "R66",
         "R67",
         "R68",
-        "R69"
+        "R69",
+        "R70",
+        "R71",
+        "R72",
+        "R73"
       ],
       "word": {
         "name": "ComputesMetric",
@@ -1373,72 +1431,72 @@
       }
     },
     {
-      "id": "R70",
+      "id": "R74",
       "parent": "C11",
       "group": "ハードウェア・OS",
       "explanation": "artifact に記録された計算機の値（OS の名前と版、カーネルの版、CPU と GPU のデバイス名、コア数、スレッド数、メモリの容量、台数）は、実際の実験に使われた計算機のものである（プロセスの外で測る）。",
       "definitions": "/-- artifact に記録された計算機の値（OS の名前と版、カーネルの版、CPU と GPU のデバイス名、コア数、スレッド数、メモリの容量、台数）は、実際の実験に使われた計算機のものである（プロセスの外で測る）。（中身の無い記号） -/\nopaque MachineRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R70 (artifact : Artifact) : Prop := MachineRecordIsActual artifact",
+      "proposition": "abbrev R74 (artifact : Artifact) : Prop := MachineRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R71",
+      "id": "R75",
       "parent": "C11",
       "group": "ハードウェア・OS",
       "explanation": "artifact に記録された並列数（スレッド数、プロセス数、使う GPU の数）は、実際の実験のプロセスに渡されたものである（起動時に渡す）。",
       "definitions": "/-- artifact に記録された並列数（スレッド数、プロセス数、使う GPU の数）は、実際の実験のプロセスに渡されたものである（起動時に渡す）。（中身の無い記号） -/\nopaque ParallelismRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R71 (artifact : Artifact) : Prop := ParallelismRecordIsActual artifact",
+      "proposition": "abbrev R75 (artifact : Artifact) : Prop := ParallelismRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R72",
+      "id": "R76",
       "parent": "C11",
       "group": "ハードウェア・OS",
       "explanation": "artifact に記録された実行中の値（スレッド数、プロセス数、GPU を使うプロセスの数、メモリ使用量）は、実際の実験のプロセスのものである（実行中に測る）。",
       "definitions": "/-- artifact に記録された実行中の値（スレッド数、プロセス数、GPU を使うプロセスの数、メモリ使用量）は、実際の実験のプロセスのものである（実行中に測る）。（中身の無い記号） -/\nopaque SampledUsageRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R72 (artifact : Artifact) : Prop := SampledUsageRecordIsActual artifact",
+      "proposition": "abbrev R76 (artifact : Artifact) : Prop := SampledUsageRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R73",
+      "id": "R77",
       "parent": "C11",
       "group": "ハードウェア・OS",
       "explanation": "artifact に記録された終了時のメモリ使用量は、実際の実験のプロセスのものである（終了時に測る）。",
       "definitions": "/-- artifact に記録された終了時のメモリ使用量は、実際の実験のプロセスのものである（終了時に測る）。（中身の無い記号） -/\nopaque FinalMemoryRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R73 (artifact : Artifact) : Prop := FinalMemoryRecordIsActual artifact",
+      "proposition": "abbrev R77 (artifact : Artifact) : Prop := FinalMemoryRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R74",
+      "id": "R78",
       "parent": "C11",
       "group": "ハードウェア・OS",
       "explanation": "検証される値は、artifact から読み取った値である。",
       "definitions": "",
-      "proposition": "abbrev R74 (artifact : Artifact) (observedEnvironment : Environment)\n    (configuredParallelism : Parallelism) (sampledUsage : SampledUsage)\n    (finalMaxMemoryMebibytes : ℕ) : Prop :=\n  ReadFrom artifact observedEnvironment ∧ ReadFrom artifact configuredParallelism ∧ ReadFrom artifact\n  sampledUsage ∧ ReadFrom artifact finalMaxMemoryMebibytes",
+      "proposition": "abbrev R78 (artifact : Artifact) (observedEnvironment : Environment)\n    (configuredParallelism : Parallelism) (sampledUsage : SampledUsage)\n    (finalMaxMemoryMebibytes : ℕ) : Prop :=\n  ReadFrom artifact observedEnvironment ∧ ReadFrom artifact configuredParallelism ∧ ReadFrom artifact\n  sampledUsage ∧ ReadFrom artifact finalMaxMemoryMebibytes",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
       "axiom_kind": "read"
     },
     {
-      "id": "R75",
+      "id": "R79",
       "parent": "C11",
       "group": "ハードウェア・OS",
       "explanation": "検証される計算機の値は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R75 (declaredHardwareAndOs : HardwareAndOs) (observedEnvironment : Environment) : Prop :=\n  observedEnvironment = declaredHardwareAndOs.environment",
+      "proposition": "abbrev R79 (declaredHardwareAndOs : HardwareAndOs) (observedEnvironment : Environment) : Prop :=\n  observedEnvironment = declaredHardwareAndOs.environment",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1447,12 +1505,12 @@
       }
     },
     {
-      "id": "R76",
+      "id": "R80",
       "parent": "C11",
       "group": "ハードウェア・OS",
       "explanation": "検証される並列数は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R76 (declaredHardwareAndOs : HardwareAndOs) (configuredParallelism : Parallelism) : Prop :=\n  configuredParallelism = declaredHardwareAndOs.parallelism",
+      "proposition": "abbrev R80 (declaredHardwareAndOs : HardwareAndOs) (configuredParallelism : Parallelism) : Prop :=\n  configuredParallelism = declaredHardwareAndOs.parallelism",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1461,34 +1519,34 @@
       }
     },
     {
-      "id": "R77",
+      "id": "R81",
       "parent": "C11",
       "group": "ハードウェア・OS",
       "explanation": "検証される実行中のスレッド数は、検証される並列数の、スレッド数とプロセス数の積以下である。\n- 実行中のプロセス数は、並列数のプロセス数以下である\n- 実行中の GPU を使うプロセスの数は、並列数の GPU の数以下である",
       "definitions": "",
-      "proposition": "abbrev R77 (sampledUsage : SampledUsage) (configuredParallelism : Parallelism) : Prop :=\n  sampledUsage.peakThreadCount ≤ configuredParallelism.threadCount * configuredParallelism.processCount ∧\n  sampledUsage.peakProcessCount ≤ configuredParallelism.processCount ∧\n  sampledUsage.peakGpuProcessCount ≤ configuredParallelism.gpuCount",
+      "proposition": "abbrev R81 (sampledUsage : SampledUsage) (configuredParallelism : Parallelism) : Prop :=\n  sampledUsage.peakThreadCount ≤ configuredParallelism.threadCount * configuredParallelism.processCount ∧\n  sampledUsage.peakProcessCount ≤ configuredParallelism.processCount ∧\n  sampledUsage.peakGpuProcessCount ≤ configuredParallelism.gpuCount",
       "main": false,
       "kind": "",
       "verifier": "Lean"
     },
     {
-      "id": "R78",
+      "id": "R82",
       "parent": "C11",
       "group": "ハードウェア・OS",
       "explanation": "検証される実行中のメモリ使用量は、検証される終了時のメモリ使用量を超えない。",
       "definitions": "",
-      "proposition": "abbrev R78 (sampledUsage : SampledUsage) (finalMaxMemoryMebibytes : ℕ) : Prop :=\n  sampledUsage.peakMemoryMebibytes ≤ finalMaxMemoryMebibytes",
+      "proposition": "abbrev R82 (sampledUsage : SampledUsage) (finalMaxMemoryMebibytes : ℕ) : Prop :=\n  sampledUsage.peakMemoryMebibytes ≤ finalMaxMemoryMebibytes",
       "main": false,
       "kind": "",
       "verifier": "Lean"
     },
     {
-      "id": "R79",
+      "id": "R83",
       "parent": "C11",
       "group": "ハードウェア・OS",
       "explanation": "検証される終了時のメモリ使用量は、宣言した上限以下である。",
       "definitions": "",
-      "proposition": "abbrev R79 (declaredHardwareAndOs : HardwareAndOs) (finalMaxMemoryMebibytes : ℕ) : Prop :=\n  finalMaxMemoryMebibytes ≤ declaredHardwareAndOs.memoryUsageLimitMebibytes",
+      "proposition": "abbrev R83 (declaredHardwareAndOs : HardwareAndOs) (finalMaxMemoryMebibytes : ℕ) : Prop :=\n  finalMaxMemoryMebibytes ≤ declaredHardwareAndOs.memoryUsageLimitMebibytes",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1500,24 +1558,24 @@
       "id": "C11",
       "parent": "C01",
       "group": "ハードウェア・OS",
-      "explanation": "計算環境 E を使用する（E = Ubuntu 24.04、カーネル 7.0.0-1018-aws、Intel(R) Xeon(R) 6975P-C、論理 CPU 4、メモリ 16 GiB、1 台）。\n- 共通の補題（L01）と、R70〜R79 が、すべて成り立つ",
-      "definitions": "/-- 計算環境 E を使用する。 -/\nabbrev UsesEnvironment (E : HardwareAndOs) (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (observedEnvironment : Environment)\n    (configuredParallelism : Parallelism) (sampledUsage : SampledUsage)\n    (finalMaxMemoryMebibytes : ℕ) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R70 artifact ∧\n  R71 artifact ∧\n  R72 artifact ∧\n  R73 artifact ∧\n  R74 artifact observedEnvironment configuredParallelism sampledUsage finalMaxMemoryMebibytes ∧\n  R75 E observedEnvironment ∧\n  R76 E configuredParallelism ∧\n  R77 sampledUsage configuredParallelism ∧\n  R78 sampledUsage finalMaxMemoryMebibytes ∧\n  R79 E finalMaxMemoryMebibytes",
+      "explanation": "計算環境 E を使用する（E = Ubuntu 24.04、カーネル 7.0.0-1018-aws、Intel(R) Xeon(R) 6975P-C、論理 CPU 4、メモリ 16 GiB、1 台）。\n- 共通の補題（L01）と、R74〜R83 が、すべて成り立つ",
+      "definitions": "/-- 計算環境 E を使用する。 -/\nabbrev UsesEnvironment (E : HardwareAndOs) (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (observedEnvironment : Environment)\n    (configuredParallelism : Parallelism) (sampledUsage : SampledUsage)\n    (finalMaxMemoryMebibytes : ℕ) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R74 artifact ∧\n  R75 artifact ∧\n  R76 artifact ∧\n  R77 artifact ∧\n  R78 artifact observedEnvironment configuredParallelism sampledUsage finalMaxMemoryMebibytes ∧\n  R79 E observedEnvironment ∧\n  R80 E configuredParallelism ∧\n  R81 sampledUsage configuredParallelism ∧\n  R82 sampledUsage finalMaxMemoryMebibytes ∧\n  R83 E finalMaxMemoryMebibytes",
       "proposition": "abbrev C11 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (observedEnvironment : Environment)\n    (configuredParallelism : Parallelism) (sampledUsage : SampledUsage)\n    (finalMaxMemoryMebibytes : ℕ) : Prop :=\n  UsesEnvironment C11.value artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification observedEnvironment configuredParallelism sampledUsage\n    finalMaxMemoryMebibytes",
       "main": false,
       "kind": "derived",
       "verifier": "Lean",
       "premises": [
         "L01",
-        "R70",
-        "R71",
-        "R72",
-        "R73",
         "R74",
         "R75",
         "R76",
         "R77",
         "R78",
-        "R79"
+        "R79",
+        "R80",
+        "R81",
+        "R82",
+        "R83"
       ],
       "word": {
         "name": "UsesEnvironment",
@@ -1528,48 +1586,48 @@
       }
     },
     {
-      "id": "R80",
+      "id": "R84",
       "parent": "C12",
       "group": "コード・依存ライブラリ",
       "explanation": "artifact に記録された言語と依存ライブラリの値（言語、ランタイムの版、依存ライブラリの名前と版）は、実際の実験に使われたものである（プロセスの外で測る）。",
       "definitions": "/-- artifact に記録された言語と依存ライブラリの値（言語、ランタイムの版、依存ライブラリの名前と版）は、実際の実験に使われたものである（プロセスの外で測る）。（中身の無い記号） -/\nopaque LanguageAndDependenciesRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R80 (artifact : Artifact) : Prop := LanguageAndDependenciesRecordIsActual artifact",
+      "proposition": "abbrev R84 (artifact : Artifact) : Prop := LanguageAndDependenciesRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R81",
+      "id": "R85",
       "parent": "C12",
       "group": "コード・依存ライブラリ",
       "explanation": "artifact に記録された実行の値（実行コマンド、引数、設定）は、実際の実験のプロセスの起動に使われたものである（起動時に渡す）。",
       "definitions": "/-- artifact に記録された実行の値（実行コマンド、引数、設定）は、実際の実験のプロセスの起動に使われたものである（起動時に渡す）。（中身の無い記号） -/\nopaque ExecutionRecordIsActual (artifact : Artifact) : Prop",
-      "proposition": "abbrev R81 (artifact : Artifact) : Prop := ExecutionRecordIsActual artifact",
+      "proposition": "abbrev R85 (artifact : Artifact) : Prop := ExecutionRecordIsActual artifact",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
       "axiom_kind": "airas"
     },
     {
-      "id": "R82",
+      "id": "R86",
       "parent": "C12",
       "group": "コード・依存ライブラリ",
       "explanation": "検証される値は、artifact から読み取った値である。",
       "definitions": "",
-      "proposition": "abbrev R82 (artifact : Artifact) (observedLanguage : String)\n    (observedDependencies : List (String × String)) (observedSetupCommand : List String)\n    (observedCommand : List String) (observedEnvironmentVariables : List (String × String)) : Prop :=\n  ReadFrom artifact observedLanguage ∧ ReadFrom artifact observedDependencies ∧ ReadFrom artifact\n  observedSetupCommand ∧ ReadFrom artifact observedCommand ∧ ReadFrom artifact\n  observedEnvironmentVariables",
+      "proposition": "abbrev R86 (artifact : Artifact) (observedLanguage : String)\n    (observedDependencies : List (String × String)) (observedSetupCommand : List String)\n    (observedCommand : List String) (observedEnvironmentVariables : List (String × String)) : Prop :=\n  ReadFrom artifact observedLanguage ∧ ReadFrom artifact observedDependencies ∧ ReadFrom artifact\n  observedSetupCommand ∧ ReadFrom artifact observedCommand ∧ ReadFrom artifact\n  observedEnvironmentVariables",
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
       "axiom_kind": "read"
     },
     {
-      "id": "R83",
+      "id": "R87",
       "parent": "C12",
       "group": "コード・依存ライブラリ",
       "explanation": "検証される言語と依存ライブラリの値は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R83 (declaredCode : Code) (observedLanguage : String) (observedDependencies : List (String × String)) : Prop :=\n  observedLanguage = declaredCode.language ∧ observedDependencies = declaredCode.dependencies",
+      "proposition": "abbrev R87 (declaredCode : Code) (observedLanguage : String) (observedDependencies : List (String × String)) : Prop :=\n  observedLanguage = declaredCode.language ∧ observedDependencies = declaredCode.dependencies",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1578,12 +1636,12 @@
       }
     },
     {
-      "id": "R84",
+      "id": "R88",
       "parent": "C12",
       "group": "コード・依存ライブラリ",
       "explanation": "検証される実行の値は、宣言と一致する。",
       "definitions": "",
-      "proposition": "abbrev R84 (declaredCode : Code) (observedSetupCommand observedCommand : List String)\n    (observedEnvironmentVariables : List (String × String)) : Prop :=\n  observedSetupCommand = declaredCode.setupCommand ∧ observedCommand = declaredCode.command ∧\n  observedEnvironmentVariables = declaredCode.environmentVariables",
+      "proposition": "abbrev R88 (declaredCode : Code) (observedSetupCommand observedCommand : List String)\n    (observedEnvironmentVariables : List (String × String)) : Prop :=\n  observedSetupCommand = declaredCode.setupCommand ∧ observedCommand = declaredCode.command ∧\n  observedEnvironmentVariables = declaredCode.environmentVariables",
       "main": false,
       "kind": "",
       "verifier": "Lean",
@@ -1595,19 +1653,19 @@
       "id": "C12",
       "parent": "C01",
       "group": "コード・依存ライブラリ",
-      "explanation": "コードと依存ライブラリ K を使用する（K = CPython 3.13.3、依存ライブラリ 11 個）。\n- 共通の補題（L01）と、R80〜R84 が、すべて成り立つ",
-      "definitions": "/-- コードと依存ライブラリ K を使用する。 -/\nabbrev UsesCode (K : Code) (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (observedLanguage : String)\n    (observedDependencies : List (String × String)) (observedSetupCommand : List String)\n    (observedCommand : List String) (observedEnvironmentVariables : List (String × String)) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R80 artifact ∧\n  R81 artifact ∧\n  R82 artifact observedLanguage observedDependencies observedSetupCommand observedCommand\n    observedEnvironmentVariables ∧\n  R83 K observedLanguage observedDependencies ∧\n  R84 K observedSetupCommand observedCommand observedEnvironmentVariables",
+      "explanation": "コードと依存ライブラリ K を使用する（K = CPython 3.13.3、依存ライブラリ 11 個）。\n- 共通の補題（L01）と、R84〜R88 が、すべて成り立つ",
+      "definitions": "/-- コードと依存ライブラリ K を使用する。 -/\nabbrev UsesCode (K : Code) (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (observedLanguage : String)\n    (observedDependencies : List (String × String)) (observedSetupCommand : List String)\n    (observedCommand : List String) (observedEnvironmentVariables : List (String × String)) : Prop :=\n  L01 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification ∧\n  R84 artifact ∧\n  R85 artifact ∧\n  R86 artifact observedLanguage observedDependencies observedSetupCommand observedCommand\n    observedEnvironmentVariables ∧\n  R87 K observedLanguage observedDependencies ∧\n  R88 K observedSetupCommand observedCommand observedEnvironmentVariables",
       "proposition": "abbrev C12 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (observedLanguage : String)\n    (observedDependencies : List (String × String)) (observedSetupCommand : List String)\n    (observedCommand : List String) (observedEnvironmentVariables : List (String × String)) : Prop :=\n  UsesCode C12.value artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification observedLanguage observedDependencies observedSetupCommand\n    observedCommand observedEnvironmentVariables",
       "main": false,
       "kind": "derived",
       "verifier": "Lean",
       "premises": [
         "L01",
-        "R80",
-        "R81",
-        "R82",
-        "R83",
-        "R84"
+        "R84",
+        "R85",
+        "R86",
+        "R87",
+        "R88"
       ],
       "word": {
         "name": "UsesCode",
@@ -1623,7 +1681,7 @@
       "group": "メインの claim",
       "explanation": "C03、C04、C05、C06、C07、C08、C09、C10、C11、C12 が、すべて成り立つ。検証される正解率は、0.97 を上回る。",
       "definitions": "",
-      "proposition": "abbrev C01 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (downloaded : Dataset)\n    (downloadedFileArrayChecksums : List String) (loadCall : Call) (loadedFileChecksum : String)\n    (loadedShapes : List (List ℕ)) (loadedTrainImagesChecksum : String)\n    (loadedTrainLabelsChecksum : String) (loadedTestImagesChecksum : String)\n    (loadedTestLabelsChecksum : String) (observedTrainImagesKey : String)\n    (observedTrainLabelsKey : String) (observedTestImagesKey : String)\n    (observedTestLabelsKey : String) (preprocessTrainCall : Call)\n    (preprocessTrainInputChecksum : String) (preprocessedTrainChecksum : String)\n    (trainDataChecksums : List String) (preprocessTestCall : Call)\n    (preprocessTestInputChecksum : String) (preprocessedTestChecksum : String)\n    (initializeCall : Call) (initializedModel : Model) (initializedModelChecksum : String)\n    (initializeSeedCalls : List (String × String)) (initializeRandomGenerators : List String)\n    (fitCall : Call) (fitModelChecksum : String) (fitInputChecksums : List String)\n    (fitInputSampleCount : ℕ) (fitForwardRowCount : ℕ) (fitRowsAlsoInTestCount : ℕ)\n    (fitSeedCalls : List (String × String)) (fitRandomGenerators : List String)\n    (fittedModelChecksum : String) (predictCall : Call) (predictModelChecksum : String)\n    (predictInputChecksum : String) (predictInputChecksums : List String)\n    (predictOutputChecksum : String) (metricCall : Call) (metricPredictionChecksum : String)\n    (metricTargetChecksum : String) (metricTargetSampleCount : ℕ) (metricPredictionSampleCount : ℕ)\n    (verifiedTestAccuracy : ℚ) (outputTestAccuracy : ℚ) (observedEnvironment : Environment)\n    (configuredParallelism : Parallelism) (sampledUsage : SampledUsage)\n    (finalMaxMemoryMebibytes : ℕ) (observedLanguage : String)\n    (observedDependencies : List (String × String)) (observedSetupCommand : List String)\n    (observedCommand : List String) (observedEnvironmentVariables : List (String × String)) : Prop :=\n  C03 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification downloaded downloadedFileArrayChecksums ∧\n  C04 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification loadCall loadedFileChecksum loadedShapes\n    loadedTrainImagesChecksum loadedTrainLabelsChecksum loadedTestImagesChecksum\n    loadedTestLabelsChecksum observedTrainImagesKey observedTrainLabelsKey observedTestImagesKey\n    observedTestLabelsKey downloadedFileArrayChecksums downloaded ∧\n  C05 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification preprocessTrainCall preprocessTrainInputChecksum\n    preprocessedTrainChecksum trainDataChecksums loadedTrainImagesChecksum ∧\n  C06 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification preprocessTestCall preprocessTestInputChecksum\n    preprocessedTestChecksum loadedTestImagesChecksum ∧\n  C07 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification initializeCall initializedModel initializedModelChecksum\n    initializeSeedCalls initializeRandomGenerators ∧\n  C08 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification fitCall fitModelChecksum fitInputChecksums\n    fitInputSampleCount fitForwardRowCount fitRowsAlsoInTestCount fitSeedCalls fitRandomGenerators\n    fittedModelChecksum initializedModelChecksum trainDataChecksums ∧\n  C09 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification predictCall predictModelChecksum predictInputChecksum\n    predictInputChecksums predictOutputChecksum loadedTestLabelsChecksum fittedModelChecksum\n    preprocessedTestChecksum ∧\n  C10 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification metricCall metricPredictionChecksum metricTargetChecksum\n    metricTargetSampleCount metricPredictionSampleCount verifiedTestAccuracy outputTestAccuracy\n    predictOutputChecksum loadedTestLabelsChecksum ∧\n  C11 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification observedEnvironment configuredParallelism sampledUsage\n    finalMaxMemoryMebibytes ∧\n  C12 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification observedLanguage observedDependencies observedSetupCommand\n    observedCommand observedEnvironmentVariables ∧\n  (97 : ℚ) / 100 < verifiedTestAccuracy",
+      "proposition": "abbrev C01 (artifact : Artifact) (verifiedCommit : String)\n    (declarationChecksumAtExperimentRunCommit : String)\n    (declarationChecksumAtVerification : String) (downloaded : Dataset)\n    (downloadedFileArrayChecksums : List String) (loadCall : Call) (loadedFileChecksum : String)\n    (loadedFields : List Field) (loadedTrainImagesChecksum : String)\n    (loadedTrainLabelsChecksum : String) (loadedTestImagesChecksum : String)\n    (loadedTestLabelsChecksum : String) (observedTrainImagesKey : String)\n    (observedTrainLabelsKey : String) (observedTestImagesKey : String)\n    (observedTestLabelsKey : String) (preprocessTrainCall : Call)\n    (preprocessTrainInputChecksum : String) (preprocessedTrainChecksum : String)\n    (trainDataChecksums : List String) (preprocessTestCall : Call)\n    (preprocessTestInputChecksum : String) (preprocessedTestChecksum : String)\n    (initializeCall : Call) (initializedModel : Model) (initializedModelChecksum : String)\n    (initializeSeedCalls : List (String × String)) (initializeRandomGenerators : List String)\n    (fitCall : Call) (fitModelChecksum : String) (fitInputChecksums : List String)\n    (fitInputSampleCount : ℕ) (fitForwardRowCount : ℕ) (fitEpochsUsingAllRows : ℕ)\n    (fitOptimizers : List Optimizer) (fitLossFunctions : List String) (fitRowsAlsoInTestCount : ℕ)\n    (fitSeedCalls : List (String × String)) (fitRandomGenerators : List String)\n    (fittedModelChecksum : String) (predictCall : Call) (predictModelChecksum : String)\n    (predictInputChecksum : String) (predictInputChecksums : List String)\n    (predictOutputChecksum : String) (predictModelChecksumAfter : String)\n    (predictTrainingModes : List Bool) (metricCall : Call) (metricPredictionChecksum : String)\n    (metricTargetChecksum : String) (metricTargetSampleCount : ℕ) (metricPredictionSampleCount : ℕ)\n    (verifiedTestAccuracy : ℚ) (outputTestAccuracy : ℚ) (observedEnvironment : Environment)\n    (configuredParallelism : Parallelism) (sampledUsage : SampledUsage)\n    (finalMaxMemoryMebibytes : ℕ) (observedLanguage : String)\n    (observedDependencies : List (String × String)) (observedSetupCommand : List String)\n    (observedCommand : List String) (observedEnvironmentVariables : List (String × String)) : Prop :=\n  C03 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification downloaded downloadedFileArrayChecksums ∧\n  C04 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification loadCall loadedFileChecksum loadedFields\n    loadedTrainImagesChecksum loadedTrainLabelsChecksum loadedTestImagesChecksum\n    loadedTestLabelsChecksum observedTrainImagesKey observedTrainLabelsKey observedTestImagesKey\n    observedTestLabelsKey downloadedFileArrayChecksums downloaded ∧\n  C05 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification preprocessTrainCall preprocessTrainInputChecksum\n    preprocessedTrainChecksum trainDataChecksums loadedTrainImagesChecksum ∧\n  C06 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification preprocessTestCall preprocessTestInputChecksum\n    preprocessedTestChecksum loadedTestImagesChecksum ∧\n  C07 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification initializeCall initializedModel initializedModelChecksum\n    initializeSeedCalls initializeRandomGenerators ∧\n  C08 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification fitCall fitModelChecksum fitInputChecksums\n    fitInputSampleCount fitForwardRowCount fitEpochsUsingAllRows fitOptimizers fitLossFunctions\n    fitRowsAlsoInTestCount fitSeedCalls fitRandomGenerators fittedModelChecksum\n    initializedModelChecksum trainDataChecksums ∧\n  C09 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification predictCall predictModelChecksum predictInputChecksum\n    predictInputChecksums predictOutputChecksum predictModelChecksumAfter predictTrainingModes\n    loadedTestLabelsChecksum fittedModelChecksum preprocessedTestChecksum ∧\n  C10 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification metricCall metricPredictionChecksum metricTargetChecksum\n    metricTargetSampleCount metricPredictionSampleCount verifiedTestAccuracy outputTestAccuracy\n    predictOutputChecksum loadedTestLabelsChecksum ∧\n  C11 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification observedEnvironment configuredParallelism sampledUsage\n    finalMaxMemoryMebibytes ∧\n  C12 artifact verifiedCommit declarationChecksumAtExperimentRunCommit\n    declarationChecksumAtVerification observedLanguage observedDependencies observedSetupCommand\n    observedCommand observedEnvironmentVariables ∧\n  (97 : ℚ) / 100 < verifiedTestAccuracy",
       "main": true,
       "kind": "derived",
       "verifier": "Lean",
@@ -1682,7 +1740,7 @@
     },
     "downloaded": {
       "type": "Dataset",
-      "meaning": "ダウンロードの記録のうち、宣言したデータセットと名前が同じもの（名前、URL またはパス、チェックサム、配列の名前と形）",
+      "meaning": "ダウンロードの記録のうち、宣言したデータセットと名前が同じもの（名前、URL またはパス、チェックサム、項目）",
       "verifier": "GitHub",
       "query": "prepared_dataset",
       "args": {
@@ -1727,45 +1785,18 @@
         ]
       }
     },
-    "loadedShapes": {
-      "type": "List (List ℕ)",
-      "meaning": "読み込みの関数が返した 4 つの配列の、形",
+    "loadedFields": {
+      "type": "List Field",
+      "meaning": "読み込みの関数が返した 4 つの配列の、型、件数、1 件の形（名前は、返した順に、x_train、y_train、x_test、y_test）",
       "verifier": "GitHub",
-      "query": "observed_values",
+      "query": "observed_fields",
       "args": {
-        "sources": [
-          {
-            "function": "mnist_mlp.load_dataset",
-            "keys": [
-              "returned",
-              0,
-              "shape"
-            ]
-          },
-          {
-            "function": "mnist_mlp.load_dataset",
-            "keys": [
-              "returned",
-              1,
-              "shape"
-            ]
-          },
-          {
-            "function": "mnist_mlp.load_dataset",
-            "keys": [
-              "returned",
-              2,
-              "shape"
-            ]
-          },
-          {
-            "function": "mnist_mlp.load_dataset",
-            "keys": [
-              "returned",
-              3,
-              "shape"
-            ]
-          }
+        "function": "mnist_mlp.load_dataset",
+        "names": [
+          "x_train",
+          "y_train",
+          "x_test",
+          "y_test"
         ]
       }
     },
@@ -2132,6 +2163,41 @@
         ]
       }
     },
+    "fitEpochsUsingAllRows": {
+      "type": "ℕ",
+      "meaning": "学習の関数の呼び出しの間に、モデルに渡された行を、渡された順に、訓練データの件数ごとに区切ったとき、訓練データの行と一致した区切りの数",
+      "verifier": "GitHub",
+      "query": "observed_epochs_using_all_rows",
+      "args": {
+        "function": "mnist_mlp.train_model",
+        "model": "model",
+        "array": "features"
+      }
+    },
+    "fitOptimizers": {
+      "type": "List Optimizer",
+      "meaning": "学習の関数の呼び出しの間に、パラメータの更新に使われた最適化手法の、名前と設定値",
+      "verifier": "GitHub",
+      "query": "observed_value",
+      "args": {
+        "function": "mnist_mlp.train_model",
+        "keys": [
+          "optimizers"
+        ]
+      }
+    },
+    "fitLossFunctions": {
+      "type": "List String",
+      "meaning": "学習の関数の呼び出しの間に、モデルの外で呼ばれた部品（損失関数）の名前",
+      "verifier": "GitHub",
+      "query": "observed_names",
+      "args": {
+        "function": "mnist_mlp.train_model",
+        "keys": [
+          "otherModules"
+        ]
+      }
+    },
     "fitRowsAlsoInTestCount": {
       "type": "ℕ",
       "meaning": "学習の関数に渡された説明変数の行のうち、前処理の関数の 2 回目の呼び出しが返した表（テストの説明変数）の行と値が同じものの数",
@@ -2261,6 +2327,34 @@
           "returned",
           0,
           "sha256"
+        ]
+      }
+    },
+    "predictModelChecksumAfter": {
+      "type": "String",
+      "meaning": "推論の関数が終わった時点での、モデルのパラメータのチェックサム",
+      "verifier": "GitHub",
+      "query": "observed_value",
+      "args": {
+        "function": "mnist_mlp.predict_labels",
+        "keys": [
+          "modelsAfter",
+          "model",
+          "stateSha256"
+        ]
+      }
+    },
+    "predictTrainingModes": {
+      "type": "List Bool",
+      "meaning": "推論の関数の呼び出しの間に、モデルが呼ばれたときのモード（true は学習モード、false は評価モード）",
+      "verifier": "GitHub",
+      "query": "observed_value",
+      "args": {
+        "function": "mnist_mlp.predict_labels",
+        "keys": [
+          "forward",
+          "model",
+          "trainingModes"
         ]
       }
     },
