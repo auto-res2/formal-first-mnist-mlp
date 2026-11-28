@@ -1,7 +1,8 @@
 """実験のプロセスの中で、指定された関数の呼び出しを記録する。実験コードは、これを呼ばない。
 
 実験を起動する側（formal/cli.py）が、PYTHONPATH にこのディレクトリを入れ、
-OBSERVED_FUNCTIONS（関数の名前の JSON の並び）と OBSERVED_CALLS_PATH（記録の書き出し先）を渡す。
+OBSERVED_FUNCTIONS（関数の名前の JSON の並び）、OBSERVED_CALLS_PATH（記録の書き出し先）、
+OBSERVED_CODE_PATHS（実験コードの場所の JSON の並び）を渡す。
 """
 import atexit
 import functools
@@ -15,6 +16,8 @@ from pathlib import Path
 
 CALLS: list[dict] = []
 MONITORING_TOOL = 3  # sys.monitoring の、用途の決まっていない番号
+# 乱数生成器のメソッドと、シードを設定する関数は、実験コードが呼んだ所だけを見る。ライブラリの内部の呼び出しは、記録しない
+CODE_PATHS = tuple(json.loads(os.environ.get("OBSERVED_CODE_PATHS", "[]")))
 _inside_observed_call = False
 
 
@@ -99,7 +102,8 @@ class _TorchWatch:
     def __init__(self, models: dict):
         self.torch = sys.modules.get("torch")
         self.models = models
-        self.forward = {label: {"callCount": 0, "rowCount": 0, "trainingModes": set(), "gradientModes": set()} for label in models}
+        self.forward = {label: {"callCount": 0, "rowCount": 0, "trainingModes": set(), "gradientModes": set(), "inputRowSha256s": []}
+                        for label in models}
         self.optimizers: dict[int, dict] = {}
         self.other_modules: dict[str, int] = {}
         self.handles = []
@@ -113,6 +117,9 @@ class _TorchWatch:
             def before_forward(module, inputs, entry=self.forward[label]):
                 entry["callCount"] += 1
                 entry["rowCount"] += len(inputs[0]) if inputs and hasattr(inputs[0], "__len__") else 0
+                # モデルに渡された行を、渡された順に、行ごとのチェックサムで残す（学習に、どの行が使われたかを見るため）
+                if inputs and (rows := _as_array(inputs[0])) is not None and rows.ndim >= 2:
+                    entry["inputRowSha256s"] += _array(rows)["rowSha256s"]
                 entry["trainingModes"].add(module.training)
                 entry["gradientModes"].add(torch.is_grad_enabled())
             self.handles.append(model.register_forward_pre_hook(before_forward))
@@ -152,7 +159,8 @@ class _TorchWatch:
 
     def record(self) -> dict:
         return {"forward": {label: {"callCount": entry["callCount"], "rowCount": entry["rowCount"],
-                                    "trainingModes": sorted(entry["trainingModes"]), "gradientModes": sorted(entry["gradientModes"])}
+                                    "trainingModes": sorted(entry["trainingModes"]), "gradientModes": sorted(entry["gradientModes"]),
+                                    "inputRowSha256s": entry["inputRowSha256s"]}
                             for label, entry in self.forward.items()},
                 "optimizers": list(self.optimizers.values()),
                 "otherModules": [[name, count] for name, count in sorted(self.other_modules.items())]}
@@ -187,6 +195,8 @@ def _observed(name: str, function):
         seed_functions = _seed_functions()
 
         def watch(code, offset, called, first_argument):
+            if not code.co_filename.startswith(CODE_PATHS):
+                return
             if generator := _random_generator_name(called, first_argument):
                 generators.add(generator)
             for seed_function, label in seed_functions:

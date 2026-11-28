@@ -24,6 +24,8 @@ RUN_OUTPUT = Path("run-output")
 SCHEMA = FORMAL / "claims.json"
 EXECUTION = Path("execution")
 THREAD_COUNT_VARIABLES = ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"]
+# npy の型の表記と、記録の処理が書く型の名前（numpy の dtype の名前）
+NUMPY_TYPE_NAMES = {"|u1": "uint8", "|i1": "int8", "<i4": "int32", "<i8": "int64", "<f4": "float32", "<f8": "float64"}
 
 
 def run(mode: str) -> None:
@@ -63,8 +65,10 @@ def _prepare_dataset(dataset: dict, mode: str) -> dict:
         location = dataset["location"]
         path.write_bytes(urllib.request.urlopen(location).read() if "://" in location else Path(location).read_bytes())
     arrays = npz.read_arrays(path)
+    # 項目は、ファイルの中の配列。名前、型、件数（最初の次元）、1 件の形（残りの次元）
     return {"name": dataset["name"], "location": location, "checksum": hashlib.sha256(path.read_bytes()).hexdigest(),
-            "arrays": [{"key": key, "shape": arrays[key][0]} for key in sorted(arrays)]}
+            "fields": [{"name": key, "type": NUMPY_TYPE_NAMES.get(arrays[key][1], arrays[key][1]), "count": arrays[key][0][0],
+                        "shape": arrays[key][0][1:]} for key in sorted(arrays)]}
 
 
 def _gpu_names() -> list[str]:
@@ -154,7 +158,7 @@ def execute(mode: str) -> None:
     # 記録の処理が、実験コードのモジュールの関数を差し替えられるように、モジュールの場所も PYTHONPATH に入れる
     module_paths = [str((FORMAL / "observe").resolve())] + [str(Path(path).resolve()) for path in config["module_paths"]]
     observing = {"PYTHONPATH": os.pathsep.join(module_paths), "OBSERVED_FUNCTIONS": json.dumps(config["observed_functions"]),
-                 "OBSERVED_CALLS_PATH": str(calls.resolve())}
+                 "OBSERVED_CALLS_PATH": str(calls.resolve()), "OBSERVED_CODE_PATHS": json.dumps(module_paths[1:])}
     usage = _run_and_monitor(config["command"], os.environ | variables | observing)
     if not calls.exists():
         sys.exit("関数の呼び出しの記録が書かれていない")
