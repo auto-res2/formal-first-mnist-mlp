@@ -183,7 +183,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R01_axiom"
+      }
     },
     {
       "id": "R02",
@@ -195,7 +200,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
-      "axiom_kind": "read"
+      "axiom_kind": "read",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "read",
+        "axiom": "R02_axiom"
+      }
     },
     {
       "id": "R03",
@@ -209,6 +219,11 @@
       "verifier": "Lean",
       "declared": {
         "targetCommit": "L01.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -220,7 +235,12 @@
       "proposition": "abbrev R04 (declarationChecksumAtExperimentRunCommit declarationChecksumAtVerification : String) : Prop :=\n  declarationChecksumAtVerification = declarationChecksumAtExperimentRunCommit",
       "main": false,
       "kind": "",
-      "verifier": "Lean"
+      "verifier": "Lean",
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
+      }
     },
     {
       "id": "R05",
@@ -233,7 +253,12 @@
       "kind": "axiom",
       "verifier": "検証器なし",
       "axiom_kind": "unverifiable",
-      "unverifiable": "検証器が無い"
+      "unverifiable": "検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R05_axiom"
+      }
     },
     {
       "id": "L01",
@@ -251,7 +276,16 @@
         "R03",
         "R04",
         "R05"
-      ]
+      ],
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": [
+          "R01_axiom",
+          "R02_axiom",
+          "R05_axiom"
+        ]
+      }
     },
     {
       "id": "R06",
@@ -267,7 +301,12 @@
       "declared": {
         "declaredDataset": "C03.value"
       },
-      "unverifiable": "文献が示すファイルを特定する検証器が無い"
+      "unverifiable": "文献が示すファイルを特定する検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R06_axiom"
+      }
     },
     {
       "id": "R07",
@@ -279,7 +318,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R07_axiom"
+      }
     },
     {
       "id": "R08",
@@ -291,7 +335,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
-      "axiom_kind": "read"
+      "axiom_kind": "read",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "read",
+        "axiom": "R08_axiom"
+      }
     },
     {
       "id": "R09",
@@ -305,6 +354,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredDataset": "C03.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -319,6 +373,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredDataset": "C03.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -333,6 +392,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredDataset": "C03.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -360,6 +424,18 @@
         "variables": {
           "X": "C03.value"
         }
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": [
+          "R01_axiom",
+          "R02_axiom",
+          "R05_axiom",
+          "R06_axiom",
+          "R07_axiom",
+          "R08_axiom"
+        ]
       }
     },
     {
@@ -372,7 +448,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R12_axiom"
+      }
     },
     {
       "id": "R13",
@@ -384,7 +465,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
-      "axiom_kind": "read"
+      "axiom_kind": "read",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "read",
+        "axiom": "R13_axiom"
+      }
     },
     {
       "id": "R14",
@@ -400,7 +486,12 @@
       "declared": {
         "declaredLoad": "C04.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R14_axiom"
+      }
     },
     {
       "id": "R15",
@@ -416,7 +507,12 @@
       "declared": {
         "declaredLoad": "C04.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R15_axiom"
+      }
     },
     {
       "id": "R16",
@@ -430,6 +526,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredLoad": "C04.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -444,6 +545,11 @@
       "verifier": "Lean",
       "received": {
         "receivedDataset": "downloaded"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -458,6 +564,11 @@
       "verifier": "Lean",
       "received": {
         "receivedDataset": "downloaded"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -469,7 +580,12 @@
       "proposition": "abbrev R19 (downloadedFileArrayChecksums : List String)\n    (loadedTrainImagesChecksum loadedTrainLabelsChecksum loadedTestImagesChecksum loadedTestLabelsChecksum : String) : Prop :=\n  [loadedTrainImagesChecksum, loadedTrainLabelsChecksum, loadedTestImagesChecksum, loadedTestLabelsChecksum] =\n    downloadedFileArrayChecksums",
       "main": false,
       "kind": "",
-      "verifier": "Lean"
+      "verifier": "Lean",
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
+      }
     },
     {
       "id": "R20",
@@ -483,6 +599,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredLoad": "C04.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -496,7 +617,12 @@
       "kind": "axiom",
       "verifier": "Agentのログを検証する（検証器が無い）",
       "axiom_kind": "unverifiable",
-      "unverifiable": "Agent のログを検証する検証器が無い"
+      "unverifiable": "Agent のログを検証する検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R21_axiom"
+      }
     },
     {
       "id": "C04",
@@ -528,6 +654,20 @@
           "X": "downloaded",
           "F": "C04.value"
         }
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": [
+          "R01_axiom",
+          "R02_axiom",
+          "R05_axiom",
+          "R12_axiom",
+          "R13_axiom",
+          "R14_axiom",
+          "R15_axiom",
+          "R21_axiom"
+        ]
       }
     },
     {
@@ -540,7 +680,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R22_axiom"
+      }
     },
     {
       "id": "R23",
@@ -552,7 +697,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
-      "axiom_kind": "read"
+      "axiom_kind": "read",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "read",
+        "axiom": "R23_axiom"
+      }
     },
     {
       "id": "R24",
@@ -568,7 +718,12 @@
       "declared": {
         "declaredPreprocess": "C05.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R24_axiom"
+      }
     },
     {
       "id": "R25",
@@ -584,7 +739,12 @@
       "declared": {
         "declaredPreprocess": "C05.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R25_axiom"
+      }
     },
     {
       "id": "R26",
@@ -598,6 +758,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredPreprocess": "C05.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -612,6 +777,11 @@
       "verifier": "Lean",
       "received": {
         "receivedData": "loadedTrainImagesChecksum"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -640,6 +810,19 @@
           "D": "loadedTrainImagesChecksum",
           "F": "C05.value"
         }
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": [
+          "R01_axiom",
+          "R02_axiom",
+          "R05_axiom",
+          "R22_axiom",
+          "R23_axiom",
+          "R24_axiom",
+          "R25_axiom"
+        ]
       }
     },
     {
@@ -652,7 +835,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R28_axiom"
+      }
     },
     {
       "id": "R29",
@@ -664,7 +852,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
-      "axiom_kind": "read"
+      "axiom_kind": "read",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "read",
+        "axiom": "R29_axiom"
+      }
     },
     {
       "id": "R30",
@@ -680,7 +873,12 @@
       "declared": {
         "declaredPreprocess": "C06.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R30_axiom"
+      }
     },
     {
       "id": "R31",
@@ -696,7 +894,12 @@
       "declared": {
         "declaredPreprocess": "C06.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R31_axiom"
+      }
     },
     {
       "id": "R32",
@@ -710,6 +913,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredPreprocess": "C06.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -724,6 +932,11 @@
       "verifier": "Lean",
       "received": {
         "receivedData": "loadedTestImagesChecksum"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -752,6 +965,19 @@
           "D": "loadedTestImagesChecksum",
           "F": "C06.value"
         }
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": [
+          "R01_axiom",
+          "R02_axiom",
+          "R05_axiom",
+          "R28_axiom",
+          "R29_axiom",
+          "R30_axiom",
+          "R31_axiom"
+        ]
       }
     },
     {
@@ -764,7 +990,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R34_axiom"
+      }
     },
     {
       "id": "R35",
@@ -776,7 +1007,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
-      "axiom_kind": "read"
+      "axiom_kind": "read",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "read",
+        "axiom": "R35_axiom"
+      }
     },
     {
       "id": "R36",
@@ -792,7 +1028,12 @@
       "declared": {
         "declaredInitialize": "C07.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R36_axiom"
+      }
     },
     {
       "id": "R37",
@@ -808,7 +1049,12 @@
       "declared": {
         "declaredInitialize": "C07.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R37_axiom"
+      }
     },
     {
       "id": "R38",
@@ -822,6 +1068,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredInitialize": "C07.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -836,6 +1087,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredModel": "C07.model"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -850,6 +1106,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredInitialize": "C07.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -864,6 +1125,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredInitialize": "C07.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -894,6 +1160,19 @@
           "M": "C07.model",
           "F": "C07.value"
         }
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": [
+          "R01_axiom",
+          "R02_axiom",
+          "R05_axiom",
+          "R34_axiom",
+          "R35_axiom",
+          "R36_axiom",
+          "R37_axiom"
+        ]
       }
     },
     {
@@ -906,7 +1185,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R42_axiom"
+      }
     },
     {
       "id": "R43",
@@ -918,7 +1202,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
-      "axiom_kind": "read"
+      "axiom_kind": "read",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "read",
+        "axiom": "R43_axiom"
+      }
     },
     {
       "id": "R44",
@@ -934,7 +1223,12 @@
       "declared": {
         "declaredFit": "C08.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R44_axiom"
+      }
     },
     {
       "id": "R45",
@@ -950,7 +1244,12 @@
       "declared": {
         "declaredFit": "C08.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R45_axiom"
+      }
     },
     {
       "id": "R46",
@@ -964,6 +1263,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredFit": "C08.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -978,6 +1282,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredFit": "C08.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -992,6 +1301,11 @@
       "verifier": "Lean",
       "received": {
         "receivedModel": "initializedModelChecksum"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1006,6 +1320,11 @@
       "verifier": "Lean",
       "received": {
         "receivedData": "trainDataChecksums"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1017,7 +1336,12 @@
       "proposition": "abbrev R50 (fitRowsAlsoInTestCount : ℕ) : Prop :=\n  fitRowsAlsoInTestCount = 0",
       "main": false,
       "kind": "",
-      "verifier": "Lean"
+      "verifier": "Lean",
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
+      }
     },
     {
       "id": "R51",
@@ -1031,6 +1355,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredFit": "C08.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1045,6 +1374,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredFit": "C08.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1059,6 +1393,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredFit": "C08.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1073,6 +1412,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredFit": "C08.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1109,6 +1453,19 @@
           "D": "trainDataChecksums",
           "F": "C08.value"
         }
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": [
+          "R01_axiom",
+          "R02_axiom",
+          "R05_axiom",
+          "R42_axiom",
+          "R43_axiom",
+          "R44_axiom",
+          "R45_axiom"
+        ]
       }
     },
     {
@@ -1121,7 +1478,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R55_axiom"
+      }
     },
     {
       "id": "R56",
@@ -1133,7 +1495,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
-      "axiom_kind": "read"
+      "axiom_kind": "read",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "read",
+        "axiom": "R56_axiom"
+      }
     },
     {
       "id": "R57",
@@ -1149,7 +1516,12 @@
       "declared": {
         "declaredPredict": "C09.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R57_axiom"
+      }
     },
     {
       "id": "R58",
@@ -1165,7 +1537,12 @@
       "declared": {
         "declaredPredict": "C09.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R58_axiom"
+      }
     },
     {
       "id": "R59",
@@ -1179,6 +1556,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredPredict": "C09.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1193,6 +1575,11 @@
       "verifier": "Lean",
       "received": {
         "receivedModel": "fittedModelChecksum"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1207,6 +1594,11 @@
       "verifier": "Lean",
       "received": {
         "receivedData": "preprocessedTestChecksum"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1218,7 +1610,12 @@
       "proposition": "abbrev R62 (loadedTestLabelsChecksum : String) (predictInputChecksums : List String) : Prop :=\n  loadedTestLabelsChecksum ∉ predictInputChecksums",
       "main": false,
       "kind": "",
-      "verifier": "Lean"
+      "verifier": "Lean",
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
+      }
     },
     {
       "id": "R63",
@@ -1229,7 +1626,12 @@
       "proposition": "abbrev R63 (predictModelChecksum predictModelChecksumAfter : String) : Prop :=\n  predictModelChecksumAfter = predictModelChecksum",
       "main": false,
       "kind": "",
-      "verifier": "Lean"
+      "verifier": "Lean",
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
+      }
     },
     {
       "id": "R64",
@@ -1243,6 +1645,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredPredict": "C09.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1276,6 +1683,19 @@
           "D": "preprocessedTestChecksum",
           "F": "C09.value"
         }
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": [
+          "R01_axiom",
+          "R02_axiom",
+          "R05_axiom",
+          "R55_axiom",
+          "R56_axiom",
+          "R57_axiom",
+          "R58_axiom"
+        ]
       }
     },
     {
@@ -1288,7 +1708,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R65_axiom"
+      }
     },
     {
       "id": "R66",
@@ -1300,7 +1725,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
-      "axiom_kind": "read"
+      "axiom_kind": "read",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "read",
+        "axiom": "R66_axiom"
+      }
     },
     {
       "id": "R67",
@@ -1316,7 +1746,12 @@
       "declared": {
         "declaredMetric": "C10.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R67_axiom"
+      }
     },
     {
       "id": "R68",
@@ -1332,7 +1767,12 @@
       "declared": {
         "declaredMetric": "C10.value"
       },
-      "unverifiable": "形式化の忠実性検証の検証器が無い"
+      "unverifiable": "形式化の忠実性検証の検証器が無い",
+      "result": {
+        "status": "unverifiable",
+        "axiom_kind": "unverifiable",
+        "axiom": "R68_axiom"
+      }
     },
     {
       "id": "R69",
@@ -1346,6 +1786,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredMetric": "C10.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1360,6 +1805,11 @@
       "verifier": "Lean",
       "received": {
         "receivedPrediction": "predictOutputChecksum"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1374,6 +1824,11 @@
       "verifier": "Lean",
       "received": {
         "receivedTarget": "loadedTestLabelsChecksum"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1385,7 +1840,12 @@
       "proposition": "abbrev R72 (metricTargetSampleCount metricPredictionSampleCount : ℕ) : Prop :=\n  metricTargetSampleCount = metricPredictionSampleCount",
       "main": false,
       "kind": "",
-      "verifier": "Lean"
+      "verifier": "Lean",
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
+      }
     },
     {
       "id": "R73",
@@ -1396,7 +1856,12 @@
       "proposition": "abbrev R73 (verifiedTestAccuracy outputTestAccuracy : ℚ) : Prop :=\n  verifiedTestAccuracy = outputTestAccuracy",
       "main": false,
       "kind": "",
-      "verifier": "Lean"
+      "verifier": "Lean",
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
+      }
     },
     {
       "id": "C10",
@@ -1428,6 +1893,19 @@
           "Y": "loadedTestLabelsChecksum",
           "F": "C10.value"
         }
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": [
+          "R01_axiom",
+          "R02_axiom",
+          "R05_axiom",
+          "R65_axiom",
+          "R66_axiom",
+          "R67_axiom",
+          "R68_axiom"
+        ]
       }
     },
     {
@@ -1440,7 +1918,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R74_axiom"
+      }
     },
     {
       "id": "R75",
@@ -1452,7 +1935,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R75_axiom"
+      }
     },
     {
       "id": "R76",
@@ -1464,7 +1952,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R76_axiom"
+      }
     },
     {
       "id": "R77",
@@ -1476,7 +1969,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R77_axiom"
+      }
     },
     {
       "id": "R78",
@@ -1488,7 +1986,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
-      "axiom_kind": "read"
+      "axiom_kind": "read",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "read",
+        "axiom": "R78_axiom"
+      }
     },
     {
       "id": "R79",
@@ -1502,6 +2005,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredHardwareAndOs": "C11.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1516,6 +2024,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredHardwareAndOs": "C11.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1527,7 +2040,12 @@
       "proposition": "abbrev R81 (sampledUsage : SampledUsage) (configuredParallelism : Parallelism) : Prop :=\n  sampledUsage.peakThreadCount ≤ configuredParallelism.threadCount * configuredParallelism.processCount ∧\n  sampledUsage.peakProcessCount ≤ configuredParallelism.processCount ∧\n  sampledUsage.peakGpuProcessCount ≤ configuredParallelism.gpuCount",
       "main": false,
       "kind": "",
-      "verifier": "Lean"
+      "verifier": "Lean",
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
+      }
     },
     {
       "id": "R82",
@@ -1538,7 +2056,12 @@
       "proposition": "abbrev R82 (sampledUsage : SampledUsage) (finalMaxMemoryMebibytes : ℕ) : Prop :=\n  sampledUsage.peakMemoryMebibytes ≤ finalMaxMemoryMebibytes",
       "main": false,
       "kind": "",
-      "verifier": "Lean"
+      "verifier": "Lean",
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
+      }
     },
     {
       "id": "R83",
@@ -1552,6 +2075,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredHardwareAndOs": "C11.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1583,6 +2111,20 @@
         "variables": {
           "E": "C11.value"
         }
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": [
+          "R01_axiom",
+          "R02_axiom",
+          "R05_axiom",
+          "R74_axiom",
+          "R75_axiom",
+          "R76_axiom",
+          "R77_axiom",
+          "R78_axiom"
+        ]
       }
     },
     {
@@ -1595,7 +2137,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R84_axiom"
+      }
     },
     {
       "id": "R85",
@@ -1607,7 +2154,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（AIRAS の仕組み）",
-      "axiom_kind": "airas"
+      "axiom_kind": "airas",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "airas",
+        "axiom": "R85_axiom"
+      }
     },
     {
       "id": "R86",
@@ -1619,7 +2171,12 @@
       "main": false,
       "kind": "axiom",
       "verifier": "公理（artifact からの読み取り）",
-      "axiom_kind": "read"
+      "axiom_kind": "read",
+      "result": {
+        "status": "axiom",
+        "axiom_kind": "read",
+        "axiom": "R86_axiom"
+      }
     },
     {
       "id": "R87",
@@ -1633,6 +2190,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredCode": "C12.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1647,6 +2209,11 @@
       "verifier": "Lean",
       "declared": {
         "declaredCode": "C12.value"
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": []
       }
     },
     {
@@ -1673,6 +2240,18 @@
         "variables": {
           "K": "C12.value"
         }
+      },
+      "result": {
+        "status": "verified",
+        "verdict": "真",
+        "axioms": [
+          "R01_axiom",
+          "R02_axiom",
+          "R05_axiom",
+          "R84_axiom",
+          "R85_axiom",
+          "R86_axiom"
+        ]
       }
     },
     {
@@ -1697,7 +2276,12 @@
         "C11",
         "C12"
       ],
-      "comparison": true
+      "comparison": true,
+      "result": {
+        "status": "verified",
+        "verdict": "偽",
+        "axioms": []
+      }
     }
   ],
   "variables": {
@@ -1706,7 +2290,14 @@
       "meaning": "値を読む artifact。GitHub が記録した digest で指す",
       "verifier": "GitHub",
       "query": "artifact_digest",
-      "args": {}
+      "args": {},
+      "verified": {
+        "value": {
+          "digest": "sha256:b74be20ec2fcecf8db5e71208ed95746e4ec95ef9d50071ee51986dd7b3dc29b"
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
+      }
     },
     "verifiedCommit": {
       "type": "String",
@@ -1718,6 +2309,11 @@
         "keys": [
           "commit"
         ]
+      },
+      "verified": {
+        "value": "04a7b55d5dff2402cfbe0881b3e19faf3f3b7d3c",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "declarationChecksumAtExperimentRunCommit": {
@@ -1727,6 +2323,11 @@
       "query": "declaration_checksum",
       "args": {
         "at_experiment_run_commit": true
+      },
+      "verified": {
+        "value": "48bd33180cb9e6d5975ee35dfbeba4215d67630a4684e7c6a60ed4c1791d25f7",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "declarationChecksumAtVerification": {
@@ -1736,6 +2337,11 @@
       "query": "declaration_checksum",
       "args": {
         "at_experiment_run_commit": false
+      },
+      "verified": {
+        "value": "48bd33180cb9e6d5975ee35dfbeba4215d67630a4684e7c6a60ed4c1791d25f7",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "downloaded": {
@@ -1745,6 +2351,47 @@
       "query": "prepared_dataset",
       "args": {
         "name": "mnist"
+      },
+      "verified": {
+        "value": {
+          "name": "mnist",
+          "location": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+          "checksum": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+          "fields": [
+            {
+              "name": "x_test",
+              "type": "uint8",
+              "count": 10000,
+              "shape": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "x_train",
+              "type": "uint8",
+              "count": 60000,
+              "shape": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "y_test",
+              "type": "uint8",
+              "count": 10000,
+              "shape": []
+            },
+            {
+              "name": "y_train",
+              "type": "uint8",
+              "count": 60000,
+              "shape": []
+            }
+          ]
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "downloadedFileArrayChecksums": {
@@ -1760,6 +2407,16 @@
           "x_test",
           "y_test"
         ]
+      },
+      "verified": {
+        "value": [
+          "741c988805d008ac6e4c904b69001ba184c24b2c540a4ef403f4c71b676cf757",
+          "1feba77c54802fa5339a11837ea4b2866434b83314ec45192930f1df69120c13",
+          "6d87418db22cc8025d05968bec9bd5c3932904b23485740db143a061a2c9d161",
+          "ddeff807876a9661a1110d45c266c86239a3a1b7d37da0c3716a7a683c852ff5"
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "loadCall": {
@@ -1769,6 +2426,14 @@
       "query": "observed_call",
       "args": {
         "function": "mnist_mlp.load_dataset"
+      },
+      "verified": {
+        "value": {
+          "functionName": "mnist_mlp.load_dataset",
+          "arguments": []
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "loadedFileChecksum": {
@@ -1783,6 +2448,11 @@
           "path",
           "sha256"
         ]
+      },
+      "verified": {
+        "value": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "loadedFields": {
@@ -1798,6 +2468,42 @@
           "x_test",
           "y_test"
         ]
+      },
+      "verified": {
+        "value": [
+          {
+            "name": "x_train",
+            "type": "uint8",
+            "count": 60000,
+            "shape": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "y_train",
+            "type": "uint8",
+            "count": 60000,
+            "shape": []
+          },
+          {
+            "name": "x_test",
+            "type": "uint8",
+            "count": 10000,
+            "shape": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "y_test",
+            "type": "uint8",
+            "count": 10000,
+            "shape": []
+          }
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "loadedTrainImagesChecksum": {
@@ -1812,6 +2518,11 @@
           0,
           "sha256"
         ]
+      },
+      "verified": {
+        "value": "741c988805d008ac6e4c904b69001ba184c24b2c540a4ef403f4c71b676cf757",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "loadedTrainLabelsChecksum": {
@@ -1826,6 +2537,11 @@
           1,
           "sha256"
         ]
+      },
+      "verified": {
+        "value": "1feba77c54802fa5339a11837ea4b2866434b83314ec45192930f1df69120c13",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "loadedTestImagesChecksum": {
@@ -1840,6 +2556,11 @@
           2,
           "sha256"
         ]
+      },
+      "verified": {
+        "value": "6d87418db22cc8025d05968bec9bd5c3932904b23485740db143a061a2c9d161",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "loadedTestLabelsChecksum": {
@@ -1854,6 +2575,11 @@
           3,
           "sha256"
         ]
+      },
+      "verified": {
+        "value": "ddeff807876a9661a1110d45c266c86239a3a1b7d37da0c3716a7a683c852ff5",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "observedTrainImagesKey": {
@@ -1870,6 +2596,11 @@
           "sha256"
         ],
         "call": 0
+      },
+      "verified": {
+        "value": "x_train",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "observedTrainLabelsKey": {
@@ -1885,6 +2616,11 @@
           "labels",
           "sha256"
         ]
+      },
+      "verified": {
+        "value": "y_train",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "observedTestImagesKey": {
@@ -1901,6 +2637,11 @@
           "sha256"
         ],
         "call": 1
+      },
+      "verified": {
+        "value": "x_test",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "observedTestLabelsKey": {
@@ -1916,6 +2657,11 @@
           "true_labels",
           "sha256"
         ]
+      },
+      "verified": {
+        "value": "y_test",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "preprocessTrainCall": {
@@ -1926,6 +2672,14 @@
       "args": {
         "function": "mnist_mlp.preprocess_images",
         "call": 0
+      },
+      "verified": {
+        "value": {
+          "functionName": "mnist_mlp.preprocess_images",
+          "arguments": []
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "preprocessTrainInputChecksum": {
@@ -1941,6 +2695,11 @@
           "sha256"
         ],
         "call": 0
+      },
+      "verified": {
+        "value": "741c988805d008ac6e4c904b69001ba184c24b2c540a4ef403f4c71b676cf757",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "preprocessedTrainChecksum": {
@@ -1956,6 +2715,11 @@
           "sha256"
         ],
         "call": 0
+      },
+      "verified": {
+        "value": "257f039238a0be158bad088c051a53908383fd47df03a7b1c229bb7bc968f160",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "trainDataChecksums": {
@@ -1983,6 +2747,14 @@
             ]
           }
         ]
+      },
+      "verified": {
+        "value": [
+          "257f039238a0be158bad088c051a53908383fd47df03a7b1c229bb7bc968f160",
+          "1feba77c54802fa5339a11837ea4b2866434b83314ec45192930f1df69120c13"
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "preprocessTestCall": {
@@ -1993,6 +2765,14 @@
       "args": {
         "function": "mnist_mlp.preprocess_images",
         "call": 1
+      },
+      "verified": {
+        "value": {
+          "functionName": "mnist_mlp.preprocess_images",
+          "arguments": []
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "preprocessTestInputChecksum": {
@@ -2008,6 +2788,11 @@
           "sha256"
         ],
         "call": 1
+      },
+      "verified": {
+        "value": "6d87418db22cc8025d05968bec9bd5c3932904b23485740db143a061a2c9d161",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "preprocessedTestChecksum": {
@@ -2023,6 +2808,11 @@
           "sha256"
         ],
         "call": 1
+      },
+      "verified": {
+        "value": "bc9f8f501f39b3ca61f899a2f402edf2024bde012b73223431b6bd735e47a165",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "initializeCall": {
@@ -2032,6 +2822,19 @@
       "query": "observed_call",
       "args": {
         "function": "mnist_mlp.initialize_model"
+      },
+      "verified": {
+        "value": {
+          "functionName": "mnist_mlp.initialize_model",
+          "arguments": [
+            [
+              "seed",
+              "0"
+            ]
+          ]
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "initializedModel": {
@@ -2045,6 +2848,27 @@
           "returned",
           "model"
         ]
+      },
+      "verified": {
+        "value": {
+          "name": "torch.nn.modules.container.Sequential",
+          "layers": [
+            [
+              "0",
+              "Linear(in_features=784, out_features=128, bias=True)"
+            ],
+            [
+              "1",
+              "ReLU()"
+            ],
+            [
+              "2",
+              "Linear(in_features=128, out_features=10, bias=True)"
+            ]
+          ]
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "initializedModelChecksum": {
@@ -2059,6 +2883,11 @@
           "model",
           "stateSha256"
         ]
+      },
+      "verified": {
+        "value": "510c7edb272bfa3b6425e36ec075726643ebb39725e0dfbb89eb19a6cdaff500",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "initializeSeedCalls": {
@@ -2071,6 +2900,16 @@
         "keys": [
           "seedCalls"
         ]
+      },
+      "verified": {
+        "value": [
+          [
+            "torch.manual_seed",
+            "0"
+          ]
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "initializeRandomGenerators": {
@@ -2083,6 +2922,13 @@
         "keys": [
           "randomGenerators"
         ]
+      },
+      "verified": {
+        "value": [
+          "torch.default_generator"
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fitCall": {
@@ -2092,6 +2938,31 @@
       "query": "observed_call",
       "args": {
         "function": "mnist_mlp.train_model"
+      },
+      "verified": {
+        "value": {
+          "functionName": "mnist_mlp.train_model",
+          "arguments": [
+            [
+              "epochs",
+              "3"
+            ],
+            [
+              "batch_size",
+              "64"
+            ],
+            [
+              "learning_rate",
+              "0.1"
+            ],
+            [
+              "seed",
+              "0"
+            ]
+          ]
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fitModelChecksum": {
@@ -2106,6 +2977,11 @@
           "model",
           "stateSha256"
         ]
+      },
+      "verified": {
+        "value": "510c7edb272bfa3b6425e36ec075726643ebb39725e0dfbb89eb19a6cdaff500",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fitInputChecksums": {
@@ -2132,6 +3008,14 @@
             ]
           }
         ]
+      },
+      "verified": {
+        "value": [
+          "257f039238a0be158bad088c051a53908383fd47df03a7b1c229bb7bc968f160",
+          "1feba77c54802fa5339a11837ea4b2866434b83314ec45192930f1df69120c13"
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fitInputSampleCount": {
@@ -2147,6 +3031,11 @@
           "shape",
           0
         ]
+      },
+      "verified": {
+        "value": 60000,
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fitForwardRowCount": {
@@ -2161,6 +3050,11 @@
           "model",
           "rowCount"
         ]
+      },
+      "verified": {
+        "value": 180000,
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fitEpochsUsingAllRows": {
@@ -2172,6 +3066,11 @@
         "function": "mnist_mlp.train_model",
         "model": "model",
         "array": "features"
+      },
+      "verified": {
+        "value": 3,
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fitOptimizers": {
@@ -2184,6 +3083,54 @@
         "keys": [
           "optimizers"
         ]
+      },
+      "verified": {
+        "value": [
+          {
+            "name": "torch.optim.sgd.SGD",
+            "settings": [
+              [
+                "dampening",
+                "0"
+              ],
+              [
+                "differentiable",
+                "False"
+              ],
+              [
+                "foreach",
+                "None"
+              ],
+              [
+                "fused",
+                "None"
+              ],
+              [
+                "lr",
+                "0.1"
+              ],
+              [
+                "maximize",
+                "False"
+              ],
+              [
+                "momentum",
+                "0"
+              ],
+              [
+                "nesterov",
+                "False"
+              ],
+              [
+                "weight_decay",
+                "0"
+              ]
+            ],
+            "stepCount": 2814
+          }
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fitLossFunctions": {
@@ -2196,6 +3143,13 @@
         "keys": [
           "otherModules"
         ]
+      },
+      "verified": {
+        "value": [
+          "torch.nn.modules.loss.CrossEntropyLoss"
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fitRowsAlsoInTestCount": {
@@ -2221,6 +3175,11 @@
             "rowSha256s"
           ]
         }
+      },
+      "verified": {
+        "value": 0,
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fitSeedCalls": {
@@ -2233,6 +3192,16 @@
         "keys": [
           "seedCalls"
         ]
+      },
+      "verified": {
+        "value": [
+          [
+            "torch.manual_seed",
+            "0"
+          ]
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fitRandomGenerators": {
@@ -2245,6 +3214,13 @@
         "keys": [
           "randomGenerators"
         ]
+      },
+      "verified": {
+        "value": [
+          "torch.default_generator"
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "fittedModelChecksum": {
@@ -2259,6 +3235,11 @@
           "model",
           "stateSha256"
         ]
+      },
+      "verified": {
+        "value": "40a7bb6957b5521c089725ca43a3f9582438f837e8ac1bcc4147239d36c00e21",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "predictCall": {
@@ -2268,6 +3249,14 @@
       "query": "observed_call",
       "args": {
         "function": "mnist_mlp.predict_labels"
+      },
+      "verified": {
+        "value": {
+          "functionName": "mnist_mlp.predict_labels",
+          "arguments": []
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "predictModelChecksum": {
@@ -2282,6 +3271,11 @@
           "model",
           "stateSha256"
         ]
+      },
+      "verified": {
+        "value": "40a7bb6957b5521c089725ca43a3f9582438f837e8ac1bcc4147239d36c00e21",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "predictInputChecksum": {
@@ -2296,6 +3290,11 @@
           "features",
           "sha256"
         ]
+      },
+      "verified": {
+        "value": "bc9f8f501f39b3ca61f899a2f402edf2024bde012b73223431b6bd735e47a165",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "predictInputChecksums": {
@@ -2314,6 +3313,13 @@
             ]
           }
         ]
+      },
+      "verified": {
+        "value": [
+          "bc9f8f501f39b3ca61f899a2f402edf2024bde012b73223431b6bd735e47a165"
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "predictOutputChecksum": {
@@ -2328,6 +3334,11 @@
           0,
           "sha256"
         ]
+      },
+      "verified": {
+        "value": "97d5f53798bcf75ef2756c16ea4ba206916841c837f3e34e4f5423620a8f1d3f",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "predictModelChecksumAfter": {
@@ -2342,6 +3353,11 @@
           "model",
           "stateSha256"
         ]
+      },
+      "verified": {
+        "value": "40a7bb6957b5521c089725ca43a3f9582438f837e8ac1bcc4147239d36c00e21",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "predictTrainingModes": {
@@ -2356,6 +3372,13 @@
           "model",
           "trainingModes"
         ]
+      },
+      "verified": {
+        "value": [
+          false
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "metricCall": {
@@ -2365,6 +3388,14 @@
       "query": "observed_call",
       "args": {
         "function": "mnist_mlp.compute_accuracy"
+      },
+      "verified": {
+        "value": {
+          "functionName": "mnist_mlp.compute_accuracy",
+          "arguments": []
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "metricPredictionChecksum": {
@@ -2379,6 +3410,11 @@
           "predicted_labels",
           "sha256"
         ]
+      },
+      "verified": {
+        "value": "97d5f53798bcf75ef2756c16ea4ba206916841c837f3e34e4f5423620a8f1d3f",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "metricTargetChecksum": {
@@ -2393,6 +3429,11 @@
           "true_labels",
           "sha256"
         ]
+      },
+      "verified": {
+        "value": "ddeff807876a9661a1110d45c266c86239a3a1b7d37da0c3716a7a683c852ff5",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "metricTargetSampleCount": {
@@ -2408,6 +3449,11 @@
           "shape",
           0
         ]
+      },
+      "verified": {
+        "value": 10000,
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "metricPredictionSampleCount": {
@@ -2423,6 +3469,11 @@
           "shape",
           0
         ]
+      },
+      "verified": {
+        "value": 10000,
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "verifiedTestAccuracy": {
@@ -2436,6 +3487,11 @@
           "returned",
           "value"
         ]
+      },
+      "verified": {
+        "value": "0.9577",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "outputTestAccuracy": {
@@ -2445,6 +3501,11 @@
       "query": "experiment_output",
       "args": {
         "key": "testAccuracy"
+      },
+      "verified": {
+        "value": "9577/10000",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "observedEnvironment": {
@@ -2454,6 +3515,22 @@
       "query": "artifact_json",
       "args": {
         "path": "environment.json"
+      },
+      "verified": {
+        "value": {
+          "osName": "Ubuntu",
+          "osVersion": "24.04",
+          "kernelRelease": "7.0.0-1018-aws",
+          "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+          "cpuArchitecture": "x86_64",
+          "physicalCoreCount": 2,
+          "logicalCpuCount": 4,
+          "memoryGibibytes": 16,
+          "gpuNames": [],
+          "nodeCount": 1
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "configuredParallelism": {
@@ -2466,6 +3543,15 @@
         "keys": [
           "configured"
         ]
+      },
+      "verified": {
+        "value": {
+          "threadCount": 1,
+          "processCount": 1,
+          "gpuCount": 0
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "sampledUsage": {
@@ -2478,6 +3564,16 @@
         "keys": [
           "sampled"
         ]
+      },
+      "verified": {
+        "value": {
+          "peakMemoryMebibytes": 914,
+          "peakThreadCount": 1,
+          "peakProcessCount": 1,
+          "peakGpuProcessCount": 0
+        },
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "finalMaxMemoryMebibytes": {
@@ -2491,6 +3587,11 @@
           "final",
           "maxMemoryMebibytes"
         ]
+      },
+      "verified": {
+        "value": 916,
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "observedLanguage": {
@@ -2503,6 +3604,11 @@
         "keys": [
           "language"
         ]
+      },
+      "verified": {
+        "value": "CPython 3.13.3",
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "observedDependencies": {
@@ -2515,6 +3621,56 @@
         "keys": [
           "dependencies"
         ]
+      },
+      "verified": {
+        "value": [
+          [
+            "filelock",
+            "4.3.1"
+          ],
+          [
+            "fsspec",
+            "2026.9.0"
+          ],
+          [
+            "jinja2",
+            "3.1.6"
+          ],
+          [
+            "markupsafe",
+            "3.0.4"
+          ],
+          [
+            "mpmath",
+            "1.3.0"
+          ],
+          [
+            "networkx",
+            "3.7"
+          ],
+          [
+            "numpy",
+            "2.5.5"
+          ],
+          [
+            "setuptools",
+            "84.2.1"
+          ],
+          [
+            "sympy",
+            "1.14.0"
+          ],
+          [
+            "torch",
+            "2.15.0+cpu"
+          ],
+          [
+            "typing_extensions",
+            "4.16.0"
+          ]
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "observedSetupCommand": {
@@ -2527,6 +3683,17 @@
         "keys": [
           "setupCommand"
         ]
+      },
+      "verified": {
+        "value": [
+          "uv",
+          "sync",
+          "--frozen",
+          "--python",
+          "3.13.3"
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "observedCommand": {
@@ -2539,6 +3706,14 @@
         "keys": [
           "command"
         ]
+      },
+      "verified": {
+        "value": [
+          ".venv/bin/python",
+          "src/run_experiment.py"
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     },
     "observedEnvironmentVariables": {
@@ -2551,6 +3726,28 @@
         "keys": [
           "environmentVariables"
         ]
+      },
+      "verified": {
+        "value": [
+          [
+            "CUDA_VISIBLE_DEVICES",
+            ""
+          ],
+          [
+            "MKL_NUM_THREADS",
+            "1"
+          ],
+          [
+            "OMP_NUM_THREADS",
+            "1"
+          ],
+          [
+            "OPENBLAS_NUM_THREADS",
+            "1"
+          ]
+        ],
+        "mode": "full",
+        "verify_run": "46116747117"
       }
     }
   },
